@@ -1,0 +1,189 @@
+version: '3.8'
+
+services:
+  # MongoDB - 主数据库
+  mongodb:
+    image: mongo:7.0
+    container_name: quiz-rag-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: xuan1234
+      MONGO_INITDB_DATABASE: quiz_rag
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis - 缓存
+  redis:
+    image: redis:7.2-alpine
+    container_name: quiz-rag-redis
+    restart: unless-stopped
+    command: redis-server --requirepass xuan1234 --maxmemory 512mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MinIO - 对象存储
+  minio:
+    image: minio/minio:latest
+    container_name: quiz-rag-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: xuan1234
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Etcd - Milvus 依赖
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: quiz-rag-etcd
+    restart: unless-stopped
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    volumes:
+      - etcd_data:/etcd
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Milvus Standalone - 向量数据库
+  milvus:
+    image: milvusdb/milvus:v2.4.0
+    container_name: quiz-rag-milvus
+    restart: unless-stopped
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    command: ["milvus", "run", "standalone"]
+    depends_on:
+      - etcd
+      - minio
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend - FastAPI 应用
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: quiz-rag-backend
+    restart: unless-stopped
+    environment:
+      # Database
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_USERNAME: root
+      MONGO_PASSWORD: xuan1234
+      MONGO_DATABASE: quiz_rag
+      # Redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: xuan1234
+      # MinIO
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: xuan1234
+      MINIO_BUCKET: quiz-rag
+      # Milvus
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MILVUS_USERNAME: root
+      MILVUS_PASSWORD: xuan1234
+      # LLM
+      SILICONFLOW_API_KEY: sk-kydpmrxtrgjsqfjtlbxehtgqpycwqpagryxvqmetrgdtyofo
+      SILICONFLOW_BASE_URL: https://api.siliconflow.cn/v1
+      # Models
+      LIGHT_MODEL: Qwen/Qwen2-7B-Instruct
+      LARGE_MODEL: Qwen/Qwen2.5-7B-Instruct
+      EMBEDDING_MODEL: BAAI/bge-large-zh-v1.5
+      RERANK_MODEL: BAAI/bge-reranker-v2-m3
+      # JWT
+      JWT_SECRET_KEY: quiz-rag-secret-key-change-this-in-production-2024
+      JWT_ALGORITHM: HS256
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: 1440
+      # Application
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8000
+      FRONTEND_URL: http://115.190.233.159:5173
+      # Cache
+      CACHE_CHUNK_TTL: 86400
+      CACHE_VECTOR_TTL: 86400
+      CACHE_TAGS_TTL: 86400
+      CACHE_QA_TTL: 3600
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - mongodb
+      - redis
+      - minio
+      - milvus
+    networks:
+      - quiz-rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  redis_data:
+  minio_data:
+  etcd_data:
+  milvus_data:
+
+networks:
+  quiz-rag-network:
+    driver: bridge

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端搜题</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark font-display group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined !text-2xl">arrow_back</span>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12 text-slate-900 dark:text-slate-50">搜题</h1>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<div class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-slate-200/60 dark:bg-slate-800">
+<div class="text-slate-500 dark:text-slate-400 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined !text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-2 text-base font-normal leading-normal" placeholder="输入题目关键词或拍照搜题" value=""/>
+<div class="text-primary flex items-center justify-center pr-4">
+<span class="material-symbols-outlined !text-2xl">photo_camera</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Search History Section -->
+<div class="flex items-center justify-between px-4 pb-3 pt-5">
+<h2 class="text-slate-900 dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em]">搜索历史</h2>
+<button class="flex items-center gap-1 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined !text-base">delete</span>
+<span class="text-sm">清除</span>
+</button>
+</div>
+<!-- Chips for History -->
+<div class="flex gap-3 px-4 py-1 flex-wrap">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200/60 dark:bg-slate-800 px-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">函数求导</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200/60 dark:bg-slate-800 px-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">牛顿第二定律</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200/60 dark:bg-slate-800 px-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">动能定理</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200/60 dark:bg-slate-800 px-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">集合</p>
+</div>
+</div>
+<!-- Popular Searches Section -->
+<h2 class="text-slate-900 dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8">热门搜索</h2>
+<!-- Search Results / Popular Searches List -->
+<div class="flex flex-col gap-3 px-4 py-2">
+<!-- Result Card 1 -->
+<div class="flex w-full cursor-pointer flex-col gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm transition-shadow hover:shadow-md">
+<p class="text-slate-800 dark:text-slate-200 font-medium leading-relaxed line-clamp-2">求函数 f(x) = x³ - 3x² + 5 在区间 [-1, 3] 上的最大值和最小值。</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="flex h-6 items-center justify-center rounded-md bg-primary/20 px-2.5">
+<p class="text-xs font-medium text-primary">数学</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">选择题</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">高一期末考卷</p>
+</div>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="flex w-full cursor-pointer flex-col gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm transition-shadow hover:shadow-md">
+<p class="text-slate-800 dark:text-slate-200 font-medium leading-relaxed line-clamp-2">一个物体质量为 2kg，在一个大小为 10N 的水平恒力作用下，从静止开始在光滑的水平面上运动，求 4s 末物体的速度和位移。</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="flex h-6 items-center justify-center rounded-md bg-primary/20 px-2.5">
+<p class="text-xs font-medium text-primary">物理</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">计算题</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">同步练习册</p>
+</div>
+</div>
+</div>
+<!-- Result Card 3 -->
+<div class="flex w-full cursor-pointer flex-col gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm transition-shadow hover:shadow-md">
+<p class="text-slate-800 dark:text-slate-200 font-medium leading-relaxed line-clamp-2">已知集合 A = {x | -1 &lt; x &lt; 2}, B = {x | x &gt; 0}，求 A ∩ B。</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="flex h-6 items-center justify-center rounded-md bg-primary/20 px-2.5">
+<p class="text-xs font-medium text-primary">数学</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">填空题</p>
+</div>
+<div class="flex h-6 items-center justify-center rounded-md bg-slate-200/60 dark:bg-slate-800 px-2.5">
+<p class="text-xs font-medium text-slate-600 dark:text-slate-300">教材习题</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

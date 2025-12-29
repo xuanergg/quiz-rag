@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端智能组卷配置（知识点含题型）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans SC", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .tab-active {
+        @apply bg-primary text-white;
+    }
+    .tab-inactive {
+        @apply bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-slate-200/80 bg-background-light/80 px-4 backdrop-blur-sm dark:border-slate-800/80 dark:bg-background-dark/80">
+<button class="flex size-10 items-center justify-center rounded-full text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="flex-1 text-center text-lg font-bold text-slate-900 dark:text-slate-50">智能组卷配置</h1>
+<div class="w-10"></div>
+</header>
+<main class="flex-1 pb-32">
+<section class="p-4 pb-2">
+<div class="flex rounded-xl bg-slate-200 p-1 dark:bg-slate-700">
+<button class="tab-inactive flex-1 rounded-lg py-2.5 text-center text-sm font-bold">按题型组卷</button>
+<button class="tab-active flex-1 rounded-lg py-2.5 text-center text-sm font-bold shadow">按知识点组卷</button>
+</div>
+</section>
+<div id="knowledge-point-view">
+<section class="p-4 pt-2">
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-50">基础设置</h2>
+<div class="mt-3 space-y-4 rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800">
+<label class="flex flex-col">
+<p class="pb-2 text-base font-medium text-slate-800 dark:text-slate-200">试卷名称</p>
+<input class="form-input h-12 w-full flex-1 resize-none overflow-hidden rounded-lg border border-slate-300 bg-background-light p-3 text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50 dark:placeholder:text-slate-500" placeholder="例如：期中模拟考试" value=""/>
+</label>
+<div class="flex flex-wrap items-end gap-4">
+<label class="flex min-w-40 flex-1 flex-col">
+<p class="pb-2 text-base font-medium text-slate-800 dark:text-slate-200">试卷总分</p>
+<input class="form-input h-12 w-full flex-1 resize-none overflow-hidden rounded-lg border border-slate-300 bg-background-light p-3 text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50 dark:placeholder:text-slate-500" placeholder="100" value="100"/>
+</label>
+<label class="flex min-w-40 flex-1 flex-col">
+<p class="pb-2 text-base font-medium text-slate-800 dark:text-slate-200">考试时长 (分钟)</p>
+<input class="form-input h-12 w-full flex-1 resize-none overflow-hidden rounded-lg border border-slate-300 bg-background-light p-3 text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50 dark:placeholder:text-slate-500" placeholder="90" value="90"/>
+</label>
+</div>
+</div>
+</section>
+<section class="p-4 pt-2">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold text-slate-900 dark:text-slate-50">知识点与分值</h2>
+<button class="flex items-center gap-1 text-sm font-medium text-primary">
+<span class="material-symbols-outlined text-base">add_circle_outline</span>
+<span>添加知识点</span>
+</button>
+</div>
+<div class="mt-3 space-y-4">
+<div class="rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800">
+<div class="flex items-start justify-between">
+<p class="pt-1 font-bold text-slate-800 dark:text-slate-200">函数及其表示</p>
+<button class="flex size-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+<div class="flex flex-col">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">题目数</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" value="5"/>
+</div>
+<div class="flex flex-col">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">总分</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" value="20"/>
+</div>
+</div>
+<div class="mt-4">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">难度分布 (简单/中等/困难)</p>
+<div class="grid grid-cols-3 gap-2">
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="50%" value="50%"/>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="30%" value="30%"/>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="20%" value="20%"/>
+</div>
+</div>
+<div class="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">题型要求 (数量/比例)</p>
+<div class="space-y-3">
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">单选题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="2"/>
+</div>
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">多选题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="1"/>
+</div>
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">主观题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="2"/>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800">
+<div class="flex items-start justify-between">
+<p class="pt-1 font-bold text-slate-800 dark:text-slate-200">基本初等函数</p>
+<button class="flex size-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+<div class="flex flex-col">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">题目数</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" value="10"/>
+</div>
+<div class="flex flex-col">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">总分</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" value="50"/>
+</div>
+</div>
+<div class="mt-4">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">难度分布 (简单/中等/困难)</p>
+<div class="grid grid-cols-3 gap-2">
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="比例或数量" value="3"/>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="比例或数量" value="5"/>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="比例或数量" value="2"/>
+</div>
+</div>
+<div class="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+<p class="pb-2 text-sm text-slate-600 dark:text-slate-400">题型要求 (数量/比例)</p>
+<div class="space-y-3">
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">单选题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="50%"/>
+</div>
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">填空题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="30%"/>
+</div>
+<div class="grid grid-cols-[1fr_100px] items-center gap-3">
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">主观题</p>
+<input class="form-input h-11 w-full rounded-lg border-slate-300 bg-background-light p-2 text-center text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50" placeholder="数量/比例" value="20%"/>
+</div>
+<button class="flex items-center gap-1 text-xs font-medium text-primary/80">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>添加题型</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200/80 bg-background-light/80 p-4 backdrop-blur-sm dark:border-slate-800/80 dark:bg-background-dark/80">
+<div class="flex items-center gap-4">
+<button class="h-14 flex-1 rounded-xl border border-primary bg-primary/10 text-base font-bold text-primary dark:bg-primary/20">
+          预览
+        </button>
+<button class="h-14 flex-1 rounded-xl bg-primary text-base font-bold text-white shadow-lg shadow-primary/30">
+          智能生成试卷
+        </button>
+</div>
+</footer>
+</div>
+</body></html>

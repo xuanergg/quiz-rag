@@ -1,0 +1,31 @@
+#!/usr/bin/expect -f
+set timeout 600
+set password "Xuan123."
+
+spawn ssh root@115.190.233.159
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+}
+
+# 执行部署脚本
+expect "# " {
+    send "cd /root && chmod +x deploy-image.sh && ./deploy-image.sh\r"
+}
+
+# 等待部署完成
+expect {
+    "部署完成" {
+        puts "\n✓ 部署成功！"
+    }
+    timeout {
+        puts "\n部署脚本执行中..."
+    }
+}
+
+interact

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>管理端教师管理</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "content-light": "#ffffff",
+              "content-dark": "#18232f",
+              "text-primary-light": "#101922",
+              "text-primary-dark": "#f6f7f8",
+              "text-secondary-light": "#657585",
+              "text-secondary-dark": "#9cb0c5",
+              "border-light": "#e3e9ef",
+              "border-dark": "#2a3b4d",
+            },
+            fontFamily: {
+              "display": ["Lexend", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-border-light dark:border-border-dark">
+<div class="text-text-primary-light dark:text-text-primary-dark flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-tight flex-1 text-center">教师管理</h2>
+<div class="flex size-10 shrink-0 items-center justify-center text-text-primary-light dark:text-text-primary-dark">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="flex flex-wrap gap-3 p-4">
+<div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl bg-content-light dark:bg-content-dark p-4 border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">教师总数</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-2xl font-bold leading-tight">152</p>
+</div>
+<div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl bg-content-light dark:bg-content-dark p-4 border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">活跃教师</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-2xl font-bold leading-tight">148</p>
+</div>
+<div class="flex min-w-[100px] flex-1 flex-col gap-2 rounded-xl bg-content-light dark:bg-content-dark p-4 border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">本月新增</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-light text-2xl font-bold leading-tight">12</p>
+</div>
+</div>
+<!-- Search and Filters Section -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="text-text-secondary-light dark:text-text-secondary-dark flex border-none bg-background-light dark:bg-content-dark items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-text-primary-light dark:text-text-primary-dark focus:outline-0 focus:ring-0 border-none bg-background-light dark:bg-content-dark focus:border-none h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 pl-2 text-base font-normal leading-normal" placeholder="搜索姓名/工号" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 px-4 py-2 overflow-x-auto">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 pl-4 pr-3">
+<p class="text-primary text-sm font-medium leading-normal">全部科目</p>
+<span class="material-symbols-outlined text-primary text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 pl-4 pr-3">
+<p class="text-primary text-sm font-medium leading-normal">全部状态</p>
+<span class="material-symbols-outlined text-primary text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 pl-4 pr-3">
+<p class="text-primary text-sm font-medium leading-normal">任教班级</p>
+<span class="material-symbols-outlined text-primary text-xl">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 dark:bg-primary/20 pl-4 pr-3">
+<p class="text-primary text-sm font-medium leading-normal">筛选</p>
+<span class="material-symbols-outlined text-primary text-xl">filter_list</span>
+</button>
+</div>
+<!-- Teacher List -->
+<div class="flex flex-col gap-3 p-4">
+<div class="flex flex-col gap-4 bg-content-light dark:bg-content-dark p-4 rounded-xl border border-border-light dark:border-border-dark">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar of teacher 张三" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7Xqn0dzL-dNRdDvRb5ixSpLpS61shVbY-nkjY9b7JUHTIPwe3S0Hm7fKZYMvYhR3h32sCu0KH3EQeSqbHYCo-THs5qxYfyCAgECjR293Lj3CE5q9sfCFUP122s9ypn9vCc_RG_LgNpsfGEeDMxNOoO8Mjd-KOaJVCHumLrl8sBaU5zDaOejF5-Uydx_RXfQYFrsSZphgcHwE7fD_zuXPpx86nkynp6duDIQEGQ21r3DIvEoDUoBuQJtbKkfDpJdWMWNiA1w9iUl0");'></div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-semibold leading-normal">张三</p>
+<span class="inline-flex items-center justify-center rounded-full bg-green-100 px-2.5 py-0.5 text-green-700">
+<p class="whitespace-nowrap text-xs">活跃</p>
+</span>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">工号: T001 | 语文</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">最近登录: 2023-10-26 10:30</p>
+</div>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">任教班级: 高一(1)班, 高一(2)班</p>
+<div class="w-full h-px bg-border-light dark:bg-border-dark"></div>
+<div class="flex items-center justify-end gap-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">edit</span>
+                        编辑
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">assignment_ind</span>
+                        任教
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+                        更多
+                     </button>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-content-light dark:bg-content-dark p-4 rounded-xl border border-border-light dark:border-border-dark">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar of teacher 李四" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4GP3L0wfbTIIh8WUGVyeh3ghgSep0WkmWbVY3O3lOUiRWmBRadvkOvJ0TuUwevzI3p2l8hZ19EUQMmg8fwp7XF2XN6yQ6bQGKC4tgtINHHB1lt0d1XTiRUHsNFOmuAoZDhBMZMBwyDMsXpjV1qSfV4migp3K6adYJRD_HsZaiQs7cYiSoO6AQyuMtIEkLaTvOmg_KX08sKgHXqvXZNIITtGnOcqMlEVE9wTeNz_kvdFIqHObTQ474zNwrZFueciYUHCM8vJXAoU8");'></div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-semibold leading-normal">李四</p>
+<span class="inline-flex items-center justify-center rounded-full bg-green-100 px-2.5 py-0.5 text-green-700">
+<p class="whitespace-nowrap text-xs">活跃</p>
+</span>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">工号: T002 | 数学</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">最近登录: 2023-10-25 14:00</p>
+</div>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">任教班级: 高二(3)班, 高二(4)班</p>
+<div class="w-full h-px bg-border-light dark:bg-border-dark"></div>
+<div class="flex items-center justify-end gap-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">edit</span>
+                        编辑
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">assignment_ind</span>
+                        任教
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+                        更多
+                     </button>
+</div>
+</div>
+<div class="flex flex-col gap-4 bg-content-light dark:bg-content-dark p-4 rounded-xl border border-border-light dark:border-border-dark">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14" data-alt="Avatar of teacher 王五" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCC8qVhMzBoGrfVVlGQH3S4mhv00Cis3DBKG50HjgxwuQ48SU67A8gqFUUy15jM9Uad9nsMaCEKKyPgjfd_fMvVaj53zySkcZdrHozLCFtnZFB-Wj63-KYkJbMj7HvtNUOwM4YkM00zJ2cIlpx6JxZIxPfKPGVFj2c-fI9qs7HXPGGOPCafCyBAmzJ0mjcsjTQGV0bb16DWq8koKfOgoOgdO_LZZ6NXqlFEqkKRbaIIhwXNdYNwBeBzApdw1xtjrK0URxMYq6nHviU");'></div>
+<div class="flex flex-1 flex-col justify-center">
+<div class="flex items-center gap-2">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-semibold leading-normal">王五</p>
+<span class="inline-flex items-center justify-center rounded-full bg-slate-200 px-2.5 py-0.5 text-slate-700">
+<p class="whitespace-nowrap text-xs">禁用</p>
+</span>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">工号: T003 | 英语</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">最近登录: 2023-09-01 09:15</p>
+</div>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-relaxed">任教班级: 高三(1)班</p>
+<div class="w-full h-px bg-border-light dark:bg-border-dark"></div>
+<div class="flex items-center justify-end gap-2">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">edit</span>
+                        编辑
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">assignment_ind</span>
+                        任教
+                     </button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-lg border border-border-light dark:border-border-dark px-3 text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+                        更多
+                     </button>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+</div>
+</body></html>

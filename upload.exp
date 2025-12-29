@@ -1,0 +1,22 @@
+#!/usr/bin/expect -f
+# 自动上传脚本
+
+set timeout 60
+set password "Xuan123."
+set server "115.190.233.159"
+
+# 上传文件
+spawn scp quiz-rag-backend.tar.gz root@$server:/root/
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+    eof
+}
+
+puts "\n✓ 文件上传完成！"

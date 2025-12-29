@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端错题集（智能推荐与定制练习）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="flex flex-col gap-2 bg-background-light dark:bg-background-dark p-4 pb-3 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center h-12 justify-between">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<p class="text-slate-900 dark:text-slate-50 text-xl font-bold leading-tight">错题集</p>
+<div class="flex size-10 shrink-0 items-center justify-end"></div>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 p-4">
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-1 rounded-full bg-slate-200 dark:bg-slate-700 px-3 py-1.5">
+<span class="text-slate-800 dark:text-slate-200 text-sm font-medium">全部学科</span>
+<span class="material-symbols-outlined text-base text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-1 rounded-full bg-slate-200/0 dark:bg-primary/20 px-3 py-1.5">
+<span class="text-slate-600 dark:text-slate-300 text-sm font-medium">知识点</span>
+<span class="material-symbols-outlined text-base text-slate-500 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex items-center gap-1">
+<span class="text-slate-600 dark:text-slate-300 text-sm font-medium">时间</span>
+<span class="material-symbols-outlined text-base text-slate-500 dark:text-slate-400">unfold_more</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 px-4">
+<div class="relative col-span-1 flex flex-col items-start justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-primary to-blue-400 p-4 shadow-lg dark:from-blue-800 dark:to-primary">
+<span class="material-symbols-outlined absolute -right-2 -top-1 text-8xl text-white/10 dark:text-white/5">auto_awesome</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl text-white">auto_awesome</span>
+<h3 class="font-bold text-white">智能推荐</h3>
+</div>
+<p class="text-xs text-white/80">巩固薄弱知识点</p>
+<button class="mt-2 flex items-center justify-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-primary shadow-sm dark:bg-slate-50 dark:text-blue-600">
+<span>去练习</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="relative col-span-1 flex flex-col items-start justify-center gap-2 overflow-hidden rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800/50 ring-1 ring-inset ring-slate-200 dark:ring-slate-700/50">
+<span class="material-symbols-outlined absolute -right-2 -top-1 text-8xl text-slate-400/10 dark:text-slate-500/10">edit_note</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl text-slate-600 dark:text-slate-300">edit_note</span>
+<h3 class="font-bold text-slate-800 dark:text-slate-100">自主练习</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">自定义练习范围</p>
+<button class="mt-2 flex items-center justify-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm dark:bg-slate-700/50 dark:text-slate-200">
+<span>去定制</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4 pt-4">
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800/50 p-4 shadow-sm">
+<div class="flex flex-col gap-2">
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">1. 在函数 y = f(x) 中，如果对于任意的 x 都有 f(x) = f(-x)，那么这个函数是？</p>
+<div class="flex items-center gap-2">
+<span class="rounded bg-blue-100 dark:bg-blue-900/50 px-2 py-0.5 text-xs font-medium text-blue-600 dark:text-blue-300">高等数学</span>
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">函数性质</span>
+</div>
+</div>
+<div class="h-px w-full bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col gap-3 text-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">正确答案：</span>偶函数</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-red-500 text-lg">cancel</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">你的答案：</span>奇函数</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-slate-100 dark:bg-slate-900/50 p-3">
+<p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">解析：</p>
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">根据定义，若 f(x) = f(-x)，则函数为偶函数。若 f(x) = -f(-x)，则函数为奇函数。</p>
+</div>
+<button class="flex mt-2 ml-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-primary text-slate-50 text-sm font-medium leading-normal">
+<span class="truncate">重新练习</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800/50 p-4 shadow-sm">
+<div class="flex flex-col gap-2">
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">2. "To be or not to be, that is the ___." 这句名言出自莎士比亚的哪部作品？</p>
+<div class="flex items-center gap-2">
+<span class="rounded bg-orange-100 dark:bg-orange-900/50 px-2 py-0.5 text-xs font-medium text-orange-600 dark:text-orange-300">大学英语</span>
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">文学常识</span>
+</div>
+</div>
+<div class="h-px w-full bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col gap-3 text-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">正确答案：</span>哈姆雷特</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-red-500 text-lg">cancel</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">你的答案：</span>罗密欧与朱丽叶</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-slate-100 dark:bg-slate-900/50 p-3">
+<p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">解析：</p>
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">这句著名的独白出自莎士比亚的悲剧《哈姆雷特》，是主角哈姆雷特思考生死问题的经典台词。</p>
+</div>
+<button class="flex mt-2 ml-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-primary text-slate-50 text-sm font-medium leading-normal">
+<span class="truncate">重新练习</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-800/50 p-4 shadow-sm">
+<div class="flex flex-col gap-2">
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">3. 在 OSI 七层模型中，负责数据格式转换、加密和解密的是哪一层？</p>
+<div class="flex items-center gap-2">
+<span class="rounded bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 text-xs font-medium text-purple-600 dark:text-purple-300">计算机网络</span>
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">OSI模型</span>
+</div>
+</div>
+<div class="h-px w-full bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col gap-3 text-sm">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">正确答案：</span>表示层</p>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-red-500 text-lg">cancel</span>
+<p class="text-slate-600 dark:text-slate-300"><span class="font-medium text-slate-800 dark:text-slate-100">你的答案：</span>应用层</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-lg bg-slate-100 dark:bg-slate-900/50 p-3">
+<p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">解析：</p>
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">表示层（Presentation Layer）的主要功能是处理在两个通信系统中交换信息的表示方式，包括数据格式转换、数据加密与解密、数据压缩与恢复等。</p>
+</div>
+<button class="flex mt-2 ml-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-primary text-slate-50 text-sm font-medium leading-normal">
+<span class="truncate">重新练习</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

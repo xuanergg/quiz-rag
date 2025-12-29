@@ -1,0 +1,243 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^u-(.*)": "uview-plus/components/u-$1/u-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "欢迎",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "pages-student",
+      "pages": [
+        {
+          "path": "home/home",
+          "style": {
+            "navigationBarTitleText": "学生端",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "exam/exam",
+          "style": {
+            "navigationBarTitleText": "在线做题",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "library/library",
+          "style": {
+            "navigationBarTitleText": "试题卷库",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "search/search",
+          "style": {
+            "navigationBarTitleText": "搜题",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "practice-config/practice-config",
+          "style": {
+            "navigationBarTitleText": "定制练习",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "report-select/report-select",
+          "style": {
+            "navigationBarTitleText": "成绩报告",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "profile/profile",
+          "style": {
+            "navigationBarTitleText": "我的",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "wrong-questions/wrong-questions",
+          "style": {
+            "navigationBarTitleText": "错题集",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages-teacher",
+      "pages": [
+        {
+          "path": "home/home",
+          "style": {
+            "navigationBarTitleText": "教师端",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "question-manage/question-manage",
+          "style": {
+            "navigationBarTitleText": "试题管理",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "question-edit/question-edit",
+          "style": {
+            "navigationBarTitleText": "编辑试题",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "paper-compose/paper-compose",
+          "style": {
+            "navigationBarTitleText": "组卷",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "smart-compose/smart-compose",
+          "style": {
+            "navigationBarTitleText": "智能组卷",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "publish-exam/publish-exam",
+          "style": {
+            "navigationBarTitleText": "发布考试",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "student-manage/student-manage",
+          "style": {
+            "navigationBarTitleText": "学生管理",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "answer-status/answer-status",
+          "style": {
+            "navigationBarTitleText": "答题情况",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "paper-review/paper-review",
+          "style": {
+            "navigationBarTitleText": "试卷批改",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "class-detail/class-detail",
+          "style": {
+            "navigationBarTitleText": "班级详情",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "score-analysis/score-analysis",
+          "style": {
+            "navigationBarTitleText": "成绩分析",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "wrong-analysis/wrong-analysis",
+          "style": {
+            "navigationBarTitleText": "错题分析",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "root": "pages-admin",
+      "pages": [
+        {
+          "path": "home/home",
+          "style": {
+            "navigationBarTitleText": "管理端",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "teacher-manage/teacher-manage",
+          "style": {
+            "navigationBarTitleText": "教师管理",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "teacher-edit/teacher-edit",
+          "style": {
+            "navigationBarTitleText": "编辑教师",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "student-manage/student-manage",
+          "style": {
+            "navigationBarTitleText": "学生管理",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "exam-launch/exam-launch",
+          "style": {
+            "navigationBarTitleText": "考试发起",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "answer-overview/answer-overview",
+          "style": {
+            "navigationBarTitleText": "答题总览",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "review-overview/review-overview",
+          "style": {
+            "navigationBarTitleText": "阅卷总览",
+            "navigationStyle": "custom"
+          }
+        },
+        {
+          "path": "teaching-config/teaching-config",
+          "style": {
+            "navigationBarTitleText": "任教信息",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智慧教学平台",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  }
+}

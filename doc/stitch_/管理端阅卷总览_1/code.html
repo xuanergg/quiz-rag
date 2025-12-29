@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>管理端阅卷总览</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans SC", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200" style="font-size: 28px;">grading</span>
+</div>
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">阅卷总览</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 text-gray-800 dark:text-gray-200">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="flex flex-wrap gap-4 p-4">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 p-5">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">待批改试卷总数</p>
+<p class="text-gray-900 dark:text-gray-100 tracking-light text-2xl font-bold leading-tight">1,230</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 p-5">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">已批改试卷总数</p>
+<p class="text-gray-900 dark:text-gray-100 tracking-light text-2xl font-bold leading-tight">8,450</p>
+</div>
+</div>
+<!-- Search & Filter Section -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 focus:border-none h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 pl-2 text-base font-normal leading-normal" placeholder="搜索考试名称" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 px-4 py-2 overflow-x-auto">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4">
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">年级</p>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-100 dark:bg-slate-800 px-4">
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">学科</p>
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 dark:bg-primary/30 px-4">
+<p class="text-primary dark:text-sky-300 text-sm font-medium leading-normal">阅卷状态: 进行中</p>
+<span class="material-symbols-outlined text-primary dark:text-sky-300" style="font-size: 20px;">arrow_drop_down</span>
+</button>
+</div>
+<!-- List Items Section -->
+<div class="flex flex-col gap-3 p-4 pt-3">
+<!-- List Item 1: In Progress -->
+<div class="flex flex-col gap-4 bg-white dark:bg-slate-800/50 p-4 rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-base font-semibold leading-normal">高一上学期期中数学考试</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">考试时间: 2023-10-25 09:00</p>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-sm">
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">提交人数</p>
+<p class="text-gray-800 dark:text-gray-200 font-medium">198/200</p>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">待批改</p>
+<p class="text-orange-500 dark:text-orange-400 font-medium">52</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">已批改</p>
+<p class="text-green-600 dark:text-green-500 font-medium">146</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 73%"></div>
+</div>
+<span class="text-primary dark:text-sky-400 text-sm font-semibold">73%</span>
+</div>
+</div>
+<!-- List Item 2: Completed -->
+<div class="flex flex-col gap-4 bg-white dark:bg-slate-800/50 p-4 rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-base font-semibold leading-normal">高二下学期期末物理考试</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">考试时间: 2023-06-28 14:00</p>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-sm">
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">提交人数</p>
+<p class="text-gray-800 dark:text-gray-200 font-medium">180/180</p>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">待批改</p>
+<p class="text-gray-800 dark:text-gray-200 font-medium">0</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">已批改</p>
+<p class="text-green-600 dark:text-green-500 font-medium">180</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-green-600 dark:text-green-500 text-sm font-semibold">100%</span>
+</div>
+</div>
+<!-- List Item 3: Pending -->
+<div class="flex flex-col gap-4 bg-white dark:bg-slate-800/50 p-4 rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-gray-100 text-base font-semibold leading-normal">初三英语月度测验</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">考试时间: 2023-11-15 10:00</p>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-sm">
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">提交人数</p>
+<p class="text-gray-800 dark:text-gray-200 font-medium">250/250</p>
+</div>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">待批改</p>
+<p class="text-red-600 dark:text-red-500 font-medium">250</p>
+</div>
+<div class="flex flex-col items-center">
+<p class="text-gray-500 dark:text-gray-400 text-xs">已批改</p>
+<p class="text-gray-800 dark:text-gray-200 font-medium">0</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+<div class="bg-red-500 h-2 rounded-full" style="width: 0%"></div>
+</div>
+<span class="text-red-600 dark:text-red-500 text-sm font-semibold">0%</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

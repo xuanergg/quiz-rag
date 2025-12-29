@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端试题卷库（增强筛选与切换）</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex w-full flex-col bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-center -ml-4">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">arrow_back_ios_new</span>
+</div>
+<h2 class="text-lg font-bold tracking-[-0.015em] flex-1 text-center pr-8 text-gray-900 dark:text-gray-50">试题卷库</h2>
+</div>
+<div class="px-4 pt-2">
+<div class="flex w-full rounded-lg bg-gray-200/60 dark:bg-gray-800 p-1">
+<button class="flex-1 rounded-md bg-white dark:bg-gray-700 py-1.5 text-sm font-bold text-primary shadow-sm">试题</button>
+<button class="flex-1 rounded-md py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300">试卷</button>
+</div>
+</div>
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+<div class="flex items-center justify-center pl-4 rounded-l-xl border-r-0 bg-white dark:bg-gray-800">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-xl text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 h-full placeholder:text-gray-400 dark:placeholder:text-gray-500 px-4 pl-2 text-base font-normal leading-normal" placeholder="搜索试题或试卷名称" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 px-4 pb-4">
+<div class="flex items-center justify-center gap-1 rounded-full bg-white dark:bg-gray-800 h-9 px-4 cursor-pointer">
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">全部学科</span>
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 text-lg">expand_more</span>
+</div>
+<div class="flex items-center justify-center gap-1 rounded-full bg-white dark:bg-gray-800 h-9 px-4 cursor-pointer">
+<span class="text-sm font-medium text-gray-800 dark:text-gray-200">全部知识点</span>
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<main class="flex flex-col gap-2 p-4 pt-0">
+<div class="w-full @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-50">一元二次方程知识点专项练习</p>
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">quiz</span>共25题</span>
+</div>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">试题</span>
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300">中等</span>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">开始练习</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-50">《静夜思》古诗词专项练习</p>
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">quiz</span>共20题</span>
+</div>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">试题</span>
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">简单</span>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">开始练习</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-50">初三英语语法大全-虚拟语气</p>
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">quiz</span>共35题</span>
+</div>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">试题</span>
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300">中等</span>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">开始练习</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-gray-800 shadow-sm overflow-hidden">
+<div class="flex w-full grow flex-col items-stretch justify-center gap-3 p-4">
+<p class="text-lg font-bold leading-tight tracking-[-0.015em] text-gray-900 dark:text-gray-50">牛顿三定律综合应用题</p>
+<div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">quiz</span>共15题</span>
+</div>
+<div class="flex items-end gap-3 justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300">试题</span>
+<span class="text-xs font-medium leading-normal px-2 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300">困难</span>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 dark:bg-primary/30 text-primary dark:text-primary-300 text-sm font-medium leading-normal">
+<span class="truncate">查看详情</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

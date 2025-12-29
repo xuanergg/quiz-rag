@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端首页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+    .material-symbols-outlined.fill-1 {
+      font-variation-settings: 'FILL' 1;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="flex-grow pb-20">
+<div class="flex flex-col gap-4 bg-background-light dark:bg-background-dark p-4 pb-2 sticky top-0 z-10">
+<div class="flex items-center h-12 justify-between">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcGxxggE1x4rbmfvYAIJCZwC5p71dsiCg5uz8SjFyttl3VxS9HJsLD5fWcaDMrxM-pt5m4ZYITapRcoMXka0wMLF6pz7v_YotHfjPgdAkBo6TH2SqOWXM00XH3sgPptOwXbDGTE85PK3xmWMz65UIwVlflizT83vrhvVaX_UfUr8y3B3oBQXqQ5WqUs88Xso-CdHp2dtkZFDlOqzdxPCeWvr-qtyw0tM_fvzImWoJHcYKd4Dd6r1CFSAjtqu3XHCuORLvI7rx05xc");'></div>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined">
+                notifications
+              </span>
+</button>
+</div>
+</div>
+<p class="text-slate-900 dark:text-slate-50 tracking-light text-[28px] font-bold leading-tight">欢迎, 同学!</p>
+<div class="flex items-center w-full h-12 bg-white dark:bg-slate-800/50 rounded-full shadow-sm px-4 cursor-pointer">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">search</span>
+<span class="ml-2 text-slate-500 dark:text-slate-400 text-base">搜题目、搜答案...</span>
+</div>
+</div>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-4 gap-3">
+<div class="flex h-full flex-1 flex-col gap-3 rounded-xl min-w-80 bg-blue-600/90 dark:bg-blue-800/90 p-4 relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 size-32 bg-white/20 rounded-full"></div>
+<div class="absolute right-12 top-4 size-16 bg-white/10 rounded-full"></div>
+<div>
+<p class="text-white text-lg font-bold leading-normal">期末考试提醒</p>
+<p class="text-slate-200 text-sm font-normal leading-normal mt-1">高等数学期末考试将在 3 天后开始。请做好准备！</p>
+</div>
+<button class="flex mt-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-slate-50 text-blue-600 text-sm font-medium leading-normal">
+<span class="truncate">查看详情</span>
+</button>
+</div>
+<div class="flex h-full flex-1 flex-col gap-3 rounded-xl min-w-80 bg-amber-500/90 dark:bg-amber-700/90 p-4 relative overflow-hidden">
+<div class="absolute -right-12 -bottom-10 size-32 bg-white/20 rounded-full"></div>
+<div class="absolute right-8 top-6 size-12 bg-white/10 rounded-full"></div>
+<div>
+<p class="text-white text-lg font-bold leading-normal">学习内容提醒</p>
+<p class="text-slate-200 text-sm font-normal leading-normal mt-1">数据结构课程有新的作业，请在截止日期前完成。</p>
+</div>
+<button class="flex mt-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-slate-50 text-amber-600 text-sm font-medium leading-normal">
+<span class="truncate">立即前往</span>
+</button>
+</div>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">我的课程</h2>
+<div class="flex gap-3 px-4 pb-2 overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-4 pr-4">
+<p class="text-white text-sm font-medium leading-normal">全部</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-slate-700 pl-4 pr-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">数学</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-slate-700 pl-4 pr-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">英语</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-slate-700 pl-4 pr-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">物理</p>
+</div>
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-200 dark:bg-slate-700 pl-4 pr-4">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal">计算机科学</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-sm bg-white dark:bg-slate-800/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl @xl:w-48 @xl:rounded-l-xl @xl:rounded-tr-none" data-alt="Abstract image representing advanced calculus" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD8yNi1xeyH1U4ZfcjiaommglrH5va_WwnTFrGNKkmUGMjL24C5kRQT8O_fpkUn7wlWXymm9peSmz6uDB8UPJk6MNsB-PLu3uiprCD8xGHLV4UTAY72wEBtLmdhONC0mHhG1aR6EN7ig7W9zDO-Sz6GtVER3XZr6c1rKTxUBV9VAUZJhmHSLX2lrX-Qx_gLFMv9HUK5rGkOGxoC9vUTbitdUVza97JRklbX2U_oxHJcju2aQk0X6Gi7dMPjYoMPzzUfcFUP9WC1Tuw");'></div>
+<div class="flex w-full min-w-0 grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">高等数学</p>
+<div class="flex flex-col gap-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">图灵教授</p>
+<div class="flex items-center gap-2">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal whitespace-nowrap">75% 完成</p>
+</div>
+</div>
+<button class="flex mt-2 ml-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-primary text-slate-50 text-sm font-medium leading-normal">
+<span class="truncate">继续学习</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-sm bg-white dark:bg-slate-800/50">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl @xl:w-48 @xl:rounded-l-xl @xl:rounded-tr-none" data-alt="Abstract image representing data structures" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEsbm-4k4DruIHSZVMGx25YyFpklUnjttwPUfTa6tr9lHhq3hyim7_ugn7IioWDXZWwVdwhuXa_ZW-0JOVOcbbLx55WLUL8dNoSWT6asMKdqO0f99eJC_Yt14UXXtflih61rcw4gjAKx9JpIu4XnAijm_qrUn6663BEjmTqgcT0eXs5oHeuKWIlx1qXcuKxHXToNdPlNaLauPx8Y0JRyumvRuLsgyK2vdVe0PT031iM_66av_CdASGO0FwrLXrjc2RRK_nWGWIfFw");'></div>
+<div class="flex w-full min-w-0 grow flex-col items-stretch justify-center gap-2 p-4">
+<p class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em]">数据结构</p>
+<div class="flex flex-col gap-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">高斯教授</p>
+<div class="flex items-center gap-2">
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 40%"></div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal whitespace-nowrap">40% 完成</p>
+</div>
+</div>
+<button class="flex mt-2 ml-auto w-fit min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-9 px-5 bg-primary text-slate-50 text-sm font-medium leading-normal">
+<span class="truncate">继续学习</span>
+</button>
+</div>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-slate-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-2">继续学习</h2>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch px-4 pb-4 gap-4">
+<div class="flex h-full flex-1 flex-col gap-2 rounded-xl min-w-60 bg-white dark:bg-slate-800/50 p-3 shadow-sm">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex items-center justify-center" data-alt="Abstract image for a video lecture on calculus" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDO2gLrGbV4Tt1s-asKY--99O_0c9JGyFLFkoi7xhcmpgtMBf5fTZ3Bpry3ztzAc6Bcz158SsDHNdnvsCxnZzoLxpz0FRIi6ma_0rOUp-AtRSAmyhztO9xpMnLzil3FidlKj12ZDuqgTlhvFTyfYapwe2tsQGt7a6L-UcUdx265pNk6r830GDqHGtmncvMedoZFzUAIVa-SrWE5WoxPY2-ymXWPDE6tBdjp67VVkyfiyWoeN6QeFrFyUVfseO1BE3fWc1oLTcwE0W4");'>
+<div class="flex items-center justify-center size-10 rounded-full bg-black/40">
+<span class="material-symbols-outlined text-white text-2xl">play_arrow</span>
+</div>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal truncate">第3章：微积分基础</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">视频</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-2 rounded-xl min-w-60 bg-white dark:bg-slate-800/50 p-3 shadow-sm">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg flex items-center justify-center" data-alt="Abstract image for a quiz on english grammar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6yaWa0hI_Kd6YNi-Bn_ZJckNvcdGnOxEK24bqDJUknm7d-We5LyESdGbDCdfR71n5OMYHKyw8eBbtSCDG1y0yaTORj_cPCIxdSuDuF8D2UfNT82AFand4_aImQF8K2sw0UFimIjgE2pMR-5iTc5RVT4aYwU1S52QZivfai4T20H4eFyfRDXLrimESQEB_53InsehUSl-C9pLsJhtt-kOMzhvOAN009ePETG81SW72H_PDJB6GMW-Ktg4wivt4DDwCdBNyqqH5yjU");'>
+<div class="flex items-center justify-center size-10 rounded-full bg-black/40">
+<span class="material-symbols-outlined text-white text-2xl">quiz</span>
+</div>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal truncate">单元测试：语法</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">测验</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 h-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-around items-center z-20">
+<a class="flex flex-col items-center justify-center text-primary dark:text-blue-400 flex-1 py-2" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-xs font-medium">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 flex-1 py-2" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="text-xs">题库</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 flex-1 py-2" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="text-xs">错题</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 flex-1 py-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs">我的</span>
+</a>
+</div>
+</div>
+</body></html>

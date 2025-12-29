@@ -1,0 +1,40 @@
+.app-sidebar {
+  background: #fff;
+  border-right: 1px solid #f0f0f0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+  overflow: auto;
+  height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+}
+
+.sidebar-menu {
+  height: 100%;
+  border-right: none;
+  padding: 16px 0;
+}
+
+.sidebar-menu .ant-menu-item,
+.sidebar-menu .ant-menu-submenu-title {
+  margin: 4px 8px;
+  width: calc(100% - 16px);
+  border-radius: 4px;
+}
+
+.sidebar-menu .ant-menu-item-selected {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.sidebar-menu .ant-menu-item-selected::after {
+  border-right: 3px solid #1890ff;
+}
+
+.sidebar-menu .ant-menu-item:hover,
+.sidebar-menu .ant-menu-submenu-title:hover {
+  background-color: #f5f5f5;
+}
+
+.sidebar-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #1890ff;
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端定制练习配置（分批添加）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Lexend", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 1.25rem;height: 1.25rem;background-color: #fff;
+        border: 2px solid #137fec;
+        border-radius: 9999px;
+        cursor: pointer;
+        margin-top: -6px;box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 1.25rem;height: 1.25rem;background-color: #fff;
+        border: 2px solid #137fec;
+        border-radius: 9999px;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200">
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-slate-800 dark:text-slate-200">arrow_back</span>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center text-slate-900 dark:text-slate-50">定制练习</h1>
+<div class="flex size-10 shrink-0 items-center"></div> 
+</div>
+<main class="flex-1 pb-28"> 
+<div class="bg-white dark:bg-slate-900/50 mt-4 mx-4 rounded-lg shadow-sm">
+<div class="flex items-center gap-4 px-4 min-h-[4.5rem] justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 size-10">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<p class="text-base font-medium leading-normal flex-1 truncate text-slate-900 dark:text-slate-50">知识点</p>
+</div>
+<button class="flex items-center gap-2 text-primary">
+<span class="text-base font-medium leading-normal">请选择章节</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900/50 mt-4 mx-4 rounded-lg shadow-sm p-4">
+<h2 class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight tracking-[-0.015em] text-left pb-3">练习难度</h2>
+<div class="flex">
+<div class="flex h-11 flex-1 items-center justify-center rounded-lg bg-slate-200/60 dark:bg-slate-800 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-slate-900 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">简单</span>
+<input class="invisible w-0" name="difficulty" type="radio" value="简单"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-slate-900 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">中等</span>
+<input checked="" class="invisible w-0" name="difficulty" type="radio" value="中等"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-slate-900 has-[:checked]:shadow-sm has-[:checked]:text-primary text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">困难</span>
+<input class="invisible w-0" name="difficulty" type="radio" value="困难"/>
+</label>
+</div>
+</div>
+<h2 class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight tracking-[-0.015em] text-left pb-3 pt-5">试题题型</h2>
+<div class="flex flex-wrap gap-3">
+<label class="flex cursor-pointer items-center justify-center rounded-full px-4 py-2 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:border-primary border border-transparent bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">选择题</span>
+<input checked="" class="invisible w-0" name="question_type_1" type="radio" value="选择题"/>
+</label>
+<label class="flex cursor-pointer items-center justify-center rounded-full px-4 py-2 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:border-primary border border-transparent bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">填空题</span>
+<input class="invisible w-0" name="question_type_2" type="radio" value="填空题"/>
+</label>
+<label class="flex cursor-pointer items-center justify-center rounded-full px-4 py-2 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:border-primary border border-transparent bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">主观题</span>
+<input class="invisible w-0" name="question_type_3" type="radio" value="主观题"/>
+</label>
+<label class="flex cursor-pointer items-center justify-center rounded-full px-4 py-2 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:border-primary border border-transparent bg-slate-200/60 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal transition-all duration-200">
+<span class="truncate">判断题</span>
+<input class="invisible w-0" name="question_type_4" type="radio" value="判断题"/>
+</label>
+</div>
+<div class="flex items-center justify-between pt-5 pb-2">
+<h2 class="text-slate-900 dark:text-slate-50 text-base font-bold leading-tight tracking-[-0.015em] text-left">题目数量</h2>
+<div class="flex h-9 items-center justify-center rounded-lg bg-slate-200/60 dark:bg-slate-800 px-3">
+<p class="text-base font-bold text-primary">20</p>
+</div>
+</div>
+<div class="pb-2">
+<input class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full appearance-none cursor-pointer range-lg accent-primary" max="50" min="5" step="5" type="range" value="20"/>
+<div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-2 px-1">
+<span>5</span>
+<span>50</span>
+</div>
+</div>
+<button class="w-full rounded-lg bg-primary/10 text-primary h-11 text-base font-bold active:scale-[0.98] transition-transform duration-150 mt-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">add_circle_outline</span>
+<span>添加</span>
+</button>
+</div>
+<h2 class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em] px-5 text-left pb-2 pt-6">已添加的练习</h2>
+<div class="px-4 space-y-3">
+<div class="bg-white dark:bg-slate-900/50 rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-base font-medium text-slate-800 dark:text-slate-100">选择题</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">中等难度 · 20题</p>
+</div>
+<button class="flex items-center justify-center size-9 text-red-500/80 dark:text-red-500/80">
+<span class="material-symbols-outlined text-2xl">remove_circle_outline</span>
+</button>
+</div>
+<div class="bg-white dark:bg-slate-900/50 rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-base font-medium text-slate-800 dark:text-slate-100">填空题</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">简单难度 · 10题</p>
+</div>
+<button class="flex items-center justify-center size-9 text-red-500/80 dark:text-red-500/80">
+<span class="material-symbols-outlined text-2xl">remove_circle_outline</span>
+</button>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800">
+<button class="w-full rounded-lg bg-primary text-white h-12 text-base font-bold shadow-lg shadow-primary/30 active:scale-[0.98] transition-transform duration-150 disabled:bg-slate-300 disabled:dark:bg-slate-700 disabled:text-slate-500 disabled:dark:text-slate-400 disabled:shadow-none">生成练习（共30题）</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>新增/编辑试题</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200/80 bg-background-light/80 p-4 pb-3 dark:border-slate-800/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex size-10 shrink-0 items-center justify-start text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined !text-2xl">arrow_back_ios_new</span>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-50">新增试题</h1>
+<div class="flex w-10 items-center justify-end">
+<p class="text-primary text-base font-bold leading-normal">预览</p>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 space-y-4 p-4 pb-28">
+<!-- Question Type Section -->
+<div class="space-y-2 rounded-xl bg-white p-4 shadow-sm dark:bg-slate-900/50">
+<h3 class="text-base font-bold leading-tight text-slate-900 dark:text-slate-50">试题类型</h3>
+<div class="flex h-10 w-full items-center justify-center rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium leading-normal text-slate-600 has-[:checked]:bg-primary has-[:checked]:text-white dark:text-slate-400 has-[:checked]:dark:bg-primary has-[:checked]:dark:text-white">
+<span class="truncate">单选</span>
+<input checked="" class="invisible w-0" name="question-type" type="radio" value="单选"/>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium leading-normal text-slate-600 has-[:checked]:bg-primary has-[:checked]:text-white dark:text-slate-400 has-[:checked]:dark:bg-primary has-[:checked]:dark:text-white">
+<span class="truncate">多选</span>
+<input class="invisible w-0" name="question-type" type="radio" value="多选"/>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium leading-normal text-slate-600 has-[:checked]:bg-primary has-[:checked]:text-white dark:text-slate-400 has-[:checked]:dark:bg-primary has-[:checked]:dark:text-white">
+<span class="truncate">填空</span>
+<input class="invisible w-0" name="question-type" type="radio" value="填空"/>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium leading-normal text-slate-600 has-[:checked]:bg-primary has-[:checked]:text-white dark:text-slate-400 has-[:checked]:dark:bg-primary has-[:checked]:dark:text-white">
+<span class="truncate">主观</span>
+<input class="invisible w-0" name="question-type" type="radio" value="主观"/>
+</label>
+</div>
+</div>
+<!-- Question Content Section -->
+<div class="space-y-3 rounded-xl bg-white p-4 shadow-sm dark:bg-slate-900/50">
+<h3 class="text-base font-bold leading-tight text-slate-900 dark:text-slate-50">试题内容</h3>
+<textarea class="min-h-36 w-full resize-none rounded-lg border border-slate-200 bg-background-light p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" placeholder="在此输入试题内容..."></textarea>
+<div class="flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-700">
+<div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+<button><span class="material-symbols-outlined !text-xl">format_bold</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_italic</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_underlined</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_list_bulleted</span></button>
+</div>
+<button class="flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined !text-lg">image</span>
+<span>上传图片</span>
+</button>
+</div>
+</div>
+<!-- Metadata Section -->
+<div class="space-y-1 rounded-xl bg-white shadow-sm dark:bg-slate-900/50">
+<button class="flex w-full items-center justify-between px-4 py-3.5 text-left">
+<span class="text-sm text-slate-800 dark:text-slate-200">所属学科/知识点</span>
+<div class="flex items-center gap-2">
+<span class="text-sm text-slate-500 dark:text-slate-400">请选择</span>
+<span class="material-symbols-outlined !text-xl text-slate-400 dark:text-slate-500">arrow_forward_ios</span>
+</div>
+</button>
+<div class="mx-4 border-t border-slate-200 dark:border-slate-700"></div>
+<button class="flex w-full items-center justify-between px-4 py-3.5 text-left">
+<span class="text-sm text-slate-800 dark:text-slate-200">难度等级</span>
+<div class="flex items-center gap-2">
+<span class="text-sm text-slate-500 dark:text-slate-400">中等</span>
+<span class="material-symbols-outlined !text-xl text-slate-400 dark:text-slate-500">arrow_forward_ios</span>
+</div>
+</button>
+</div>
+<!-- Options Section (for choice questions) -->
+<div class="space-y-3 rounded-xl bg-white p-4 shadow-sm dark:bg-slate-900/50">
+<h3 class="text-base font-bold leading-tight text-slate-900 dark:text-slate-50">选项设置 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">(设为正确答案)</span></h3>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<input class="h-5 w-5 shrink-0 border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-800 dark:checked:bg-primary" name="correct_answer" type="radio"/>
+<input class="flex-1 rounded-lg border border-slate-200 bg-background-light p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" placeholder="选项 A 内容" type="text"/>
+<button class="text-slate-400 dark:text-slate-500"><span class="material-symbols-outlined !text-xl">delete</span></button>
+</div>
+<div class="flex items-center gap-3">
+<input class="h-5 w-5 shrink-0 border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-800 dark:checked:bg-primary" name="correct_answer" type="radio"/>
+<input class="flex-1 rounded-lg border border-slate-200 bg-background-light p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" placeholder="选项 B 内容" type="text"/>
+<button class="text-slate-400 dark:text-slate-500"><span class="material-symbols-outlined !text-xl">delete</span></button>
+</div>
+<div class="flex items-center gap-3">
+<input class="h-5 w-5 shrink-0 border-slate-300 text-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-800 dark:checked:bg-primary" name="correct_answer" type="radio"/>
+<input class="flex-1 rounded-lg border border-slate-200 bg-background-light p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" placeholder="选项 C 内容" type="text"/>
+<button class="text-slate-400 dark:text-slate-500"><span class="material-symbols-outlined !text-xl">delete</span></button>
+</div>
+</div>
+<button class="w-full rounded-lg border-2 border-dashed border-slate-300 py-2.5 text-sm font-medium text-primary dark:border-slate-600">添加选项</button>
+</div>
+<!-- Answer Explanation Section -->
+<div class="space-y-3 rounded-xl bg-white p-4 shadow-sm dark:bg-slate-900/50">
+<h3 class="text-base font-bold leading-tight text-slate-900 dark:text-slate-50">答案解析</h3>
+<textarea class="min-h-28 w-full resize-none rounded-lg border border-slate-200 bg-background-light p-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500" placeholder="输入答案解析（选填）..."></textarea>
+<div class="flex items-center justify-between border-t border-slate-200 pt-3 dark:border-slate-700">
+<div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+<button><span class="material-symbols-outlined !text-xl">format_bold</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_italic</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_underlined</span></button>
+<button><span class="material-symbols-outlined !text-xl">format_list_bulleted</span></button>
+</div>
+<button class="flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined !text-lg">image</span>
+<span>上传图片</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200/80 bg-background-light/80 p-4 dark:border-slate-800/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex w-full items-center gap-4">
+<button class="h-12 flex-1 rounded-xl bg-slate-200 text-base font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-200">取消</button>
+<button class="h-12 flex-1 rounded-xl bg-primary text-base font-bold text-white">保存</button>
+</div>
+</div>
+</div>
+</body></html>

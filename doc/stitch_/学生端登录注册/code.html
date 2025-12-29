@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端登录注册</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col font-display group/design-root overflow-x-hidden antialiased">
+<div class="flex flex-col items-center justify-center p-6 pt-24 text-center">
+<div class="flex items-center justify-center bg-primary/10 rounded-xl h-16 w-16 mb-4">
+<span class="material-symbols-outlined text-4xl text-primary">school</span>
+</div>
+<h1 class="text-slate-900 dark:text-slate-50 tracking-light text-[32px] font-bold leading-tight">智慧教学平台</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal pt-2">开启你的学习之旅</p>
+</div>
+<div class="flex flex-col gap-4 px-6 py-3 mt-4">
+<label class="flex flex-col w-full">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal pb-2">手机号</p>
+<div class="flex items-center w-full">
+<div class="flex h-14 items-center justify-center rounded-lg rounded-r-none border border-r-0 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4">
+<span class="text-slate-600 dark:text-slate-400 text-base font-normal">+86</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 h-14 placeholder:text-slate-400 dark:placeholder-slate-500 p-3 text-base font-normal leading-normal rounded-l-none" placeholder="请输入手机号" type="tel" value=""/>
+</div>
+</label>
+<label class="flex flex-col w-full">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium leading-normal pb-2">验证码</p>
+<div class="flex w-full flex-1 items-stretch">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 h-14 placeholder:text-slate-400 dark:placeholder-slate-500 p-3 rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="请输入验证码" type="number" value=""/>
+<button class="text-primary flex border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 items-center justify-center px-4 rounded-r-lg border-l-0 text-sm font-medium whitespace-nowrap">获取验证码</button>
+</div>
+</label>
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 mt-4 bg-primary text-slate-50 text-base font-bold leading-normal tracking-[0.015em] shadow-sm hover:bg-primary/90 focus:ring-2 focus:ring-offset-2 focus:ring-primary/50 focus:ring-offset-background-light dark:focus:ring-offset-background-dark">
+<span class="truncate">登录 / 注册</span>
+</button>
+</div>
+<div class="flex items-center justify-center gap-4 px-6 py-6">
+<div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
+<p class="text-slate-400 dark:text-slate-500 text-sm font-normal">或</p>
+<div class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></div>
+</div>
+<div class="flex px-6 pb-8">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-lg h-12 px-5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-base font-bold leading-normal tracking-[0.015em] border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">
+<svg class="h-6 w-6" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20Z" fill="#B3B3B3" fill-rule="evenodd"></path><path clip-rule="evenodd" d="M17.0621 15.3184C17.4819 14.931 17.5098 14.2982 17.1223 13.8784C16.7348 13.4586 16.102 13.4307 15.6822 13.8182L15.3788 14.0955C14.1565 13.2359 12.7212 12.7174 11.2344 12.6373L11.7518 10.024L13.5651 10.5363C14.1332 10.6853 14.7351 10.3753 14.8841 9.80718C15.0331 9.23906 14.7231 8.63717 14.155 8.48817L11.5303 7.76562C11.3916 7.72807 11.2464 7.74959 11.1219 7.8258L8.74738 9.32356C8.21285 9.66459 8.01955 10.3204 8.36058 10.8549C8.70161 11.3895 9.35748 11.5828 9.89201 11.2417L11.5273 10.1501L10.9922 12.8687C9.42171 13.0457 8.06733 13.6713 6.94678 14.6816L6.51648 14.3797C6.09668 14.0084 5.46395 14.022 5.06836 14.4176C4.67277 14.8132 4.65918 15.4459 5.03046 15.8657L5.41992 16.2798C4.54581 17.0583 4 18.156 4 19.349C4 19.7891 4.31681 20.1264 4.74023 20.1264C5.16365 20.1264 5.48047 19.7891 5.48047 19.349C5.48047 18.6186 5.8288 17.9157 6.43542 17.3753L6.92004 17.8038C7.30756 18.1406 7.91379 18.0935 8.25055 17.706C8.58732 17.3184 8.54023 16.7122 8.15271 16.3754L7.54578 15.8453C8.72979 14.9231 10.1652 14.3637 11.6963 14.2882L11.085 17.1527C10.5169 17.3017 10.3236 17.9344 10.6336 18.479C10.9436 19.0235 11.5763 19.2168 12.1209 18.9068L14.7731 17.3592C14.8887 17.2883 14.9774 17.1824 15.0215 17.0611L15.6565 14.4988L16.234 14.931C16.8906 14.3217 17.3698 13.5615 17.3698 12.7042C17.3698 12.264 17.053 11.9268 16.6296 11.9268C16.2062 11.9268 15.8894 12.264 15.8894 12.7042C15.8894 13.1166 15.6729 13.5015 15.334 13.757L14.8021 16.2081C13.881 16.3934 12.9248 16.7118 12.0621 17.1354L11.7247 15.7601L14.4921 14.2057L15.6822 13.8182L15.3788 14.0955L15.6822 13.8182L17.0621 15.3184Z" fill="#07C160" fill-rule="evenodd"></path></svg>
+<span class="truncate">微信一键登录</span>
+</button>
+</div>
+<div class="absolute bottom-0 w-full p-6 text-center">
+<p class="text-slate-500 dark:text-slate-400 text-xs">
+                登录/注册即代表您已同意
+                <a class="text-primary hover:underline" href="#">《用户协议》</a>
+                和
+                <a class="text-primary hover:underline" href="#">《隐私政策》</a>
+</p>
+</div>
+</div>
+</body></html>

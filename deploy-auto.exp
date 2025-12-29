@@ -1,0 +1,46 @@
+#!/usr/bin/expect -f
+# 自动部署脚本
+
+set timeout 300
+set password "Xuan123."
+set server "115.190.233.159"
+
+spawn ssh root@$server
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+}
+
+expect "# " {
+    send "cd /root && tar -xzf quiz-rag-backend.tar.gz\r"
+}
+
+expect "# " {
+    send "cd /root && chmod +x deploy.sh\r"
+}
+
+expect "# " {
+    send "cd /root && ./deploy.sh\r"
+}
+
+# 等待部署完成
+expect {
+    "部署完成" {
+        puts "\n✓ 部署成功！"
+    }
+    timeout {
+        puts "\n部署脚本执行中..."
+    }
+}
+
+# 保持连接以查看输出
+expect "# " {
+    send "exit\r"
+}
+
+expect eof

@@ -1,0 +1,15 @@
+#!/usr/bin/expect -f
+set timeout 60
+set password "Xuan123."
+
+spawn scp quiz-rag-fast.tar.gz root@115.190.233.159:/root/
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+}
+expect eof

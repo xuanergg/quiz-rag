@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>管理端整体考试发起</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 24px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200/80 bg-background-light/80 dark:border-background-dark/80 dark:bg-background-dark/80 p-4 pb-3 backdrop-blur-sm">
+<div class="flex size-10 shrink-0 items-center justify-center text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">发起考试</h2>
+<div class="size-10 shrink-0"></div>
+</div>
+<main class="flex-1 pb-28">
+<div class="flex flex-col gap-3 pt-3">
+<div class="flex flex-col bg-white dark:bg-slate-900/50">
+<h3 class="px-4 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">考试配置</h3>
+<div class="flex items-center justify-between gap-4 px-4 py-3 min-h-14">
+<div class="flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">description</span>
+</div>
+<p class="flex-1 truncate text-base font-medium leading-normal text-slate-800 dark:text-slate-200">选择试卷</p>
+</div>
+<div class="shrink-0">
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>请选择试卷</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-3">
+<label class="flex flex-col">
+<p class="pb-2 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">考试名称</p>
+<input class="form-input flex h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-slate-200 bg-background-light p-[15px] text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-700 dark:bg-background-dark dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-primary" placeholder="请输入本次考试的名称" value=""/>
+</label>
+</div>
+</div>
+<div class="flex flex-col bg-white dark:bg-slate-900/50">
+<h3 class="px-4 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">考试对象</h3>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">school</span>
+</div>
+<p class="flex-1 truncate text-base font-medium leading-normal text-slate-800 dark:text-slate-200">选择年级</p>
+</div>
+<div class="shrink-0">
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>高一、高二</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined">book</span>
+</div>
+<p class="flex-1 truncate text-base font-medium leading-normal text-slate-800 dark:text-slate-200">选择学科</p>
+</div>
+<div class="shrink-0">
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>数学</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="px-4 py-3">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-primary/10 py-3 text-base font-medium text-primary dark:bg-primary/20">
+<span class="material-symbols-outlined text-2xl">group_add</span>
+<span>选择参与考试的学生</span>
+</button>
+</div>
+<div class="space-y-3 px-4 pb-4">
+<p class="text-sm font-medium text-slate-600 dark:text-slate-400">已选对象 (共 158 人)</p>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between rounded-lg bg-slate-100 p-3 dark:bg-slate-800">
+<div class="flex flex-col">
+<p class="font-semibold text-slate-800 dark:text-slate-200">高一 (1) 班</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">全部学生 (52人)</p>
+</div>
+<button class="text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-slate-100 p-3 dark:bg-slate-800">
+<div class="flex flex-col">
+<p class="font-semibold text-slate-800 dark:text-slate-200">高一 (2) 班</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">全部学生 (54人)</p>
+</div>
+<button class="text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-slate-100 p-3 dark:bg-slate-800">
+<div class="flex flex-col">
+<p class="font-semibold text-slate-800 dark:text-slate-200">高二 (3) 班</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">已选 52 人中的 52 人</p>
+</div>
+<button class="text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-white dark:bg-slate-900/50">
+<h3 class="px-4 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">时间设置</h3>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">开始时间</p>
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>请选择</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">结束时间</p>
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>请选择</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+<div class="px-4 py-3">
+<label class="flex flex-col">
+<p class="pb-2 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">考试时长 (分钟)</p>
+<input class="form-input flex h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-slate-200 bg-background-light p-[15px] text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-700 dark:bg-background-dark dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-primary" placeholder="请输入考试时长" type="number" value=""/>
+</label>
+</div>
+</div>
+<div class="flex flex-col bg-white dark:bg-slate-900/50">
+<h3 class="px-4 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">规则设置</h3>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">允许多次作答</p>
+<div aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-slate-200 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:bg-slate-700" role="switch">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-0 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out dark:bg-slate-400"></span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">显示答案解析</p>
+<div aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" role="switch">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out"></span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 border-b border-slate-100 px-4 py-3 min-h-14 dark:border-slate-800">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">显示成绩排名</p>
+<div aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" role="switch">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out"></span>
+</div>
+</div>
+<div class="flex items-center justify-between gap-4 px-4 py-3 min-h-14">
+<p class="flex-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">防作弊设置</p>
+<button class="flex items-center gap-1 text-base font-normal leading-normal text-slate-500 dark:text-slate-400">
+<span>已开启</span>
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white dark:bg-slate-900/50">
+<h3 class="px-4 pb-2 pt-4 text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-100">考试说明</h3>
+<div class="px-4 py-3">
+<textarea class="form-textarea flex h-32 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-slate-200 bg-background-light p-[15px] text-base font-normal leading-normal text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-0 focus:ring-0 dark:border-slate-700 dark:bg-background-dark dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-primary" placeholder="可在此输入考试注意事项..."></textarea>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200/80 bg-background-light/80 p-4 dark:border-background-dark/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<button class="flex h-12 flex-1 items-center justify-center rounded-xl bg-primary/20 text-base font-bold text-primary dark:bg-primary/30">保存草稿</button>
+<button class="flex h-12 flex-1 items-center justify-center rounded-xl bg-primary text-base font-bold text-white">发布考试</button>
+</div>
+</div>
+</div>
+
+</body></html>

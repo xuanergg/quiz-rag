@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>管理端学生答题总览</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 justify-between backdrop-blur-sm">
+<div class="flex size-12 shrink-0 items-center text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-50 flex-1 text-center">学生答题总览</h1>
+<div class="flex size-12 shrink-0 items-center justify-end"></div>
+</header>
+<!-- Filters (Chips) -->
+<div class="flex gap-2 p-4 pt-2 overflow-x-auto">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-sm font-medium leading-normal text-slate-800 dark:text-slate-200">所有考试</p>
+<span class="material-symbols-outlined text-base text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-sm font-medium leading-normal text-slate-800 dark:text-slate-200">所有年级</p>
+<span class="material-symbols-outlined text-base text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-sm font-medium leading-normal text-slate-800 dark:text-slate-200">所有学科</p>
+<span class="material-symbols-outlined text-base text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+</div>
+<!-- Segmented Buttons -->
+<div class="flex px-4 py-3">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-slate-200 dark:bg-slate-800 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-slate-900 has-[:checked]:shadow-sm text-slate-600 dark:text-slate-400 has-[:checked]:text-slate-900 has-[:checked]:dark:text-slate-50 text-sm font-medium leading-normal transition-all">
+<span class="truncate">整体表现</span>
+<input checked="" class="invisible w-0" name="view-toggle" type="radio" value="整体表现"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-md px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-slate-900 has-[:checked]:shadow-sm text-slate-600 dark:text-slate-400 has-[:checked]:text-slate-900 has-[:checked]:dark:text-slate-50 text-sm font-medium leading-normal transition-all">
+<span class="truncate">学生列表</span>
+<input class="invisible w-0" name="view-toggle" type="radio" value="学生列表"/>
+</label>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 px-4 pb-24">
+<!-- Overall Performance View -->
+<div class="flex flex-col gap-4">
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-700 dark:text-slate-300">整体完成率</p>
+<p class="tracking-tight text-3xl font-bold leading-tight text-slate-900 dark:text-slate-50">85%</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-700 dark:text-slate-300">提交率</p>
+<p class="tracking-tight text-3xl font-bold leading-tight text-slate-900 dark:text-slate-50">92%</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:col-span-2 lg:col-span-1">
+<p class="text-base font-medium leading-normal text-slate-700 dark:text-slate-300">平均及格率</p>
+<p class="tracking-tight text-3xl font-bold leading-tight text-slate-900 dark:text-slate-50">78%</p>
+</div>
+</div>
+<!-- Chart Card -->
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<div class="flex flex-col">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">各班级及格率对比</p>
+<div class="flex gap-1 items-baseline">
+<p class="text-sm font-normal leading-normal text-slate-500 dark:text-slate-400">最近一次考试</p>
+<p class="text-sm font-medium leading-normal text-green-600 dark:text-green-500">+3.2%</p>
+</div>
+</div>
+<div class="grid min-h-[180px] grid-flow-col gap-4 grid-rows-[1fr_auto] items-end justify-items-center px-1">
+<div class="flex flex-col items-center justify-end w-full h-full">
+<div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-md" style="height: 70%;"></div>
+<p class="text-slate-600 dark:text-slate-400 text-xs font-medium pt-2">一班</p>
+</div>
+<div class="flex flex-col items-center justify-end w-full h-full">
+<div class="bg-primary w-full rounded-t-md" style="height: 85%;"></div>
+<p class="text-slate-600 dark:text-slate-400 text-xs font-medium pt-2">二班</p>
+</div>
+<div class="flex flex-col items-center justify-end w-full h-full">
+<div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-md" style="height: 65%;"></div>
+<p class="text-slate-600 dark:text-slate-400 text-xs font-medium pt-2">三班</p>
+</div>
+<div class="flex flex-col items-center justify-end w-full h-full">
+<div class="bg-primary/20 dark:bg-primary/30 w-full rounded-t-md" style="height: 75%;"></div>
+<p class="text-slate-600 dark:text-slate-400 text-xs font-medium pt-2">四班</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Student List View (Initially hidden, shown based on toggle) -->
+<div class="hidden flex-col gap-4">
+<!-- Search Bar -->
+<div class="relative mt-2">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400">search</span>
+<input class="w-full h-12 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 pl-10 pr-4 text-slate-900 dark:text-slate-50 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="搜索学生姓名/学号" type="text"/>
+</div>
+<!-- Student List -->
+<div class="flex flex-col gap-3">
+<!-- Student Card Item -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">李晓明</p>
+<span class="text-red-500 material-symbols-outlined !text-base" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">学号: 20240101 | 三班</p>
+<div class="mt-2 flex gap-4 text-sm">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">leaderboard</span>
+<span>均分: 88</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">timer</span>
+<span>均时: 42min</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">chevron_right</span>
+</div>
+<!-- Student Card Item -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<div class="flex-1">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">王静</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">学号: 20240102 | 一班</p>
+<div class="mt-2 flex gap-4 text-sm">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">leaderboard</span>
+<span>均分: 95</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">timer</span>
+<span>均时: 38min</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">chevron_right</span>
+</div>
+<!-- Student Card Item -->
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<div class="flex-1">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">张伟</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">学号: 20240103 | 二班</p>
+<div class="mt-2 flex gap-4 text-sm">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">leaderboard</span>
+<span>均分: 76</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined !text-sm">timer</span>
+<span>均时: 55min</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-6 right-6">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-transform hover:scale-105 active:scale-95">
+<span class="material-symbols-outlined text-3xl">ios_share</span>
+</button>
+</div>
+</div>
+</body></html>

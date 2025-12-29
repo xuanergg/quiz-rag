@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>管理端学生/班级分析报告</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    .tab-content { display: none; }
+    #student-report:checked ~ main #student-content,
+    #class-report:checked ~ main #class-content {
+      display: flex;
+    }
+    #student-report:checked ~ header #student-title,
+    #class-report:checked ~ header #class-title {
+      display: block;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<input checked="" class="sr-only" id="student-report" name="report-type" type="radio"/>
+<input class="sr-only" id="class-report" name="report-type" type="radio"/>
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 justify-between backdrop-blur-sm">
+<div class="flex size-12 shrink-0 items-center justify-start text-slate-800 dark:text-slate-200">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-50 flex-1 text-center">
+<span class="hidden" id="student-title">学生分析报告</span>
+<span class="hidden" id="class-title">班级分析报告</span>
+</h1>
+<div class="flex size-12 shrink-0 items-center justify-end">
+<button class="flex h-10 w-10 items-center justify-center rounded-full text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-4 pb-24">
+<div class="flex flex-col gap-6">
+<div class="p-1 bg-slate-100 dark:bg-slate-800 rounded-lg flex">
+<label class="flex-1 text-center text-sm font-medium py-2 rounded-md transition-colors has-[:checked]:bg-white has-[:checked]:text-primary has-[:checked]:shadow-sm text-slate-600 dark:text-slate-300 dark:has-[:checked]:bg-slate-700 dark:has-[:checked]:text-white cursor-pointer" for="student-report">学生报告</label>
+<label class="flex-1 text-center text-sm font-medium py-2 rounded-md transition-colors has-[:checked]:bg-white has-[:checked]:text-primary has-[:checked]:shadow-sm text-slate-600 dark:text-slate-300 dark:has-[:checked]:bg-slate-700 dark:has-[:checked]:text-white cursor-pointer" for="class-report">班级报告</label>
+</div>
+<div class="tab-content flex-col gap-6" id="student-content">
+<div class="flex items-center gap-4 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="size-16 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-primary text-3xl font-bold">李</div>
+<div class="flex-1">
+<p class="text-xl font-bold text-slate-900 dark:text-slate-50">李晓明</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">高三（3）班</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">对比分析</p>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1">
+<label class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-1.5 rounded-full px-3 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:dark:bg-primary/20 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+<input class="sr-only" name="compare" type="checkbox" value="班级平均"/>
+<p class="text-sm font-medium leading-normal">班级平均</p>
+</label>
+<label class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-1.5 rounded-full px-3 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:dark:bg-primary/20 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+<input class="sr-only" name="compare" type="checkbox" value="年级平均"/>
+<p class="text-sm font-medium leading-normal">年级平均</p>
+</label>
+<label class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-1.5 rounded-full px-3 has-[:checked]:bg-primary/10 has-[:checked]:text-primary has-[:checked]:dark:bg-primary/20 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors">
+<input class="sr-only" name="compare" type="checkbox" value="优秀学生"/>
+<p class="text-sm font-medium leading-normal">优秀学生</p>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">整体成绩趋势</p>
+<div class="h-48 w-full">
+<img alt="Line chart showing student's overall grade trend across multiple exams, indicating an upward trajectory." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrP9M9jKd2ar5S2Yj4o2Hf0sXFFig-o1Jra7Thlyo9K4RGGz1sS3zjVUqbkvXHGItLjhDV0xpgxx8vAZfEWidweMFCrcmg581qD0sgJL72_jJpfeUFry7J-VIgTVhidG4V87GSFLh3LD4tNPdKoP0BM1YXr3mJoGd04AcufOhdQUkyQzV_gfbEyxVLT2fy9_IUGFHIksF0yUvvM6k5NQngoWc8CJvbm2-q1ty3sOvK4sC42CFu_cMva7L8bodTdNlnScWnFtZ2uHQ"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">各学科表现分析</p>
+<div class="h-48 w-full">
+<img alt="Bar chart comparing student's performance across different subjects like Chinese, Math, English, Physics, and Chemistry." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFFKeWbc1qrSXEz_Ip-KTYe6iEEzXvIwooDHAROndrLOzbCHIatAlW9ZgrjDuMGgjDB3Ao0SWClmUITGNkdQOSG1OtWtjzru-npnmBiNoYEneDq2zCniaw4sDAoGve-4fqC3oD4E7mhjfrgu7eUIrW91z_qMEnF2vLQHWDCnRuSPUWQQVOElWxGRUtZkfNG7bbZrY10D5ZypVj7Ymb5Vwqa5LzWTrOwR9-4NmaC14mFM2Roqzibmfbm6olnG-dh1MlyxBxP4S-15o"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">知识点掌握度</p>
+<div class="h-56 w-full flex justify-center">
+<img alt="Radar chart showing student's mastery level in various knowledge points such as Functions, Geometry, Algebra, etc." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnZ6nRctmjTwKdGQgP3vlQ5v1eZgZEoLImKoyhAZEoPvIirTAqqYsyeq3XGmwyGh9E_1UtURa9MPyVoaUN7NBar-TRqnVTsND7nGtErpYHPnuG4ay12AbJha-nlY3DY_2nxXtt_W4kxyqPX2MEoGwYQYDCKdS8wnliS4a2aQr15zzPQmU6Gm9WIWTaLXv3B_62YghDzHrrxEa_HN_G3UrSYU7ATHW8bc8MiUg_7XXbSxDwbfSLvfUy-gcTvsDSNkUpsHOWbcRMOrQ"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">答题效率分析</p>
+<div class="h-48 w-full">
+<img alt="Line chart illustrating the student's average answering time trend over several exams, showing improvement." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnJjP-HLF3hZXlyKiGHdbe25tJKBF-GS1f7HR2rpHOcolXPTHqgZbvIlOxSrQc2goztpnz-8h4t-xOsWslW91j5bHHrUqGE2qm1bnroNxm0suc4mDYGQw-ksluwFnknoVt72-dqsHEPuX9TSfbfND_DENZ9iE13Q8lycgn4xQOtq3AOZKeLj8Rh0p5_4DSrTTrsWrCVFxHEXFYXNn7E0P2UX1gJZcyitV4e9Ye0VsKAu-_q82N4yU-V6oS6jfkIO1eWZDM-lmFmUc"/>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">高频错题概览</p>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-red-500">dangerous</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">函数定义域求解</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">错误次数: 8 | 涉及知识点: 函数, 不等式</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-red-500">dangerous</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">古诗词默写错误</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">错误次数: 6 | 涉及知识点: 唐诗, 宋词</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-red-500">dangerous</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">完形填空时态混淆</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">错误次数: 5 | 涉及知识点: 语法, 动词时态</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<h2 class="px-1 text-base font-medium leading-normal text-slate-800 dark:text-slate-200">历史考试列表</h2>
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">2024学年第一学期期末考</p>
+<p class="text-lg font-bold text-primary">92分</p>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">2024-01-15</p>
+<div class="mt-1 flex gap-4 text-sm text-slate-600 dark:text-slate-300">
+<span>班级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">5</strong> / 50</span>
+<span>年级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">28</strong> / 300</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">12月月考</p>
+<p class="text-lg font-bold text-primary">88分</p>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">2023-12-20</p>
+<div class="mt-1 flex gap-4 text-sm text-slate-600 dark:text-slate-300">
+<span>班级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">8</strong> / 50</span>
+<span>年级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">45</strong> / 300</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-base font-semibold text-slate-900 dark:text-slate-50">期中考试</p>
+<p class="text-lg font-bold text-slate-700 dark:text-slate-300">85分</p>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400">2023-11-10</p>
+<div class="mt-1 flex gap-4 text-sm text-slate-600 dark:text-slate-300">
+<span>班级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">10</strong> / 50</span>
+<span>年级排名: <strong class="font-medium text-slate-800 dark:text-slate-100">52</strong> / 300</span>
+</div>
+</div>
+</div>
+</div>
+<div class="tab-content flex-col gap-6" id="class-content">
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<div class="flex justify-between items-center">
+<p class="text-xl font-bold text-slate-900 dark:text-slate-50">高三（3）班</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">50名学生</p>
+</div>
+<div class="grid grid-cols-3 gap-4 text-center">
+<div>
+<p class="text-2xl font-bold text-primary">88.5</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">平均分</p>
+</div>
+<div>
+<p class="text-2xl font-bold text-green-500">98</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">最高分</p>
+</div>
+<div>
+<p class="text-2xl font-bold text-red-500">65</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">最低分</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">整体成绩趋势</p>
+<div class="h-48 w-full">
+<img alt="Line chart showing the class's overall average grade trend across multiple exams, indicating an upward trajectory." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrP9M9jKd2ar5S2Yj4o2Hf0sXFFig-o1Jra7Thlyo9K4RGGz1sS3zjVUqbkvXHGItLjhDV0xpgxx8vAZfEWidweMFCrcmg581qD0sgJL72_jJpfeUFry7J-VIgTVhidG4V87GSFLh3LD4tNPdKoP0BM1YXr3mJoGd04AcufOhdQUkyQzV_gfbEyxVLT2fy9_IUGFHIksF0yUvvM6k5NQngoWc8CJvbm2-q1ty3sOvK4sC42CFu_cMva7L8bodTdNlnScWnFtZ2uHQ"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">各学科平均分</p>
+<div class="h-48 w-full">
+<img alt="Bar chart comparing the class's average performance across different subjects like Chinese, Math, English, Physics, and Chemistry." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFFKeWbc1qrSXEz_Ip-KTYe6iEEzXvIwooDHAROndrLOzbCHIatAlW9ZgrjDuMGgjDB3Ao0SWClmUITGNkdQOSG1OtWtjzru-npnmBiNoYEneDq2zCniaw4sDAoGve-4fqC3oD4E7mhjfrgu7eUIrW91z_qMEnF2vLQHWDCnRuSPUWQQVOElWxGRUtZkfNG7bbZrY10D5ZypVj7Ymb5Vwqa5LzWTrOwR9-4NmaC14mFM2Roqzibmfbm6olnG-dh1MlyxBxP4S-15o"/>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">班级薄弱知识点</p>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-orange-500">report</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">立体几何</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">平均掌握度: 65% | 错误率: 30%</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-orange-500">report</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">非谓语动词</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">平均掌握度: 70% | 错误率: 25%</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined mt-1 text-lg text-orange-500">report</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-200">电磁感应</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">平均掌握度: 62% | 错误率: 35%</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">班级成绩分布</p>
+<div class="h-48 w-full">
+<img alt="Histogram showing the distribution of grades in the class, with categories like Excellent, Good, Pass, and Fail." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnZ6nRctmjTwKdGQgP3vlQ5v1eZgZEoLImKoyhAZEoPvIirTAqqYsyeq3XGmwyGh9E_1UtURa9MPyVoaUN7NBar-TRqnVTsND7nGtErpYHPnuG4ay12AbJha-nlY3DY_2nxXtt_W4kxyqPX2MEoGwYQYDCKdS8wnliS4a2aQr15zzPQmU6Gm9WIWTaLXv3B_62YghDzHrrxEa_HN_G3UrSYU7ATHW8bc8MiUg_7XXbSxDwbfSLvfUy-gcTvsDSNkUpsHOWbcRMOrQ"/>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">整体答题效率</p>
+<div class="h-48 w-full">
+<img alt="Line chart illustrating the class's average answering time trend over several exams." class="h-full w-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnJjP-HLF3hZXlyKiGHdbe25tJKBF-GS1f7HR2rpHOcolXPTHqgZbvIlOxSrQc2goztpnz-8h4t-xOsWslW91j5bHHrUqGE2qm1bnroNxm0suc4mDYGQw-ksluwFnknoVt72-dqsHEPuX9TSfbfND_DENZ9iE13Q8lycgn4xQOtq3AOZKeLj8Rh0p5_4DSrTTrsWrCVFxHEXFYXNn7E0P2UX1gJZcyitV4e9Ye0VsKAu-_q82N4yU-V6oS6jfkIO1eWZDM-lmFmUc"/>
+</div>
+</div>
+<div class="flex flex-col gap-3 rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800">
+<p class="text-base font-medium leading-normal text-slate-800 dark:text-slate-200">与其他班级对比</p>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-300">高三（3）班平均分</span>
+<span class="font-semibold text-primary">88.5</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-300">高三（1）班平均分</span>
+<span class="font-semibold text-slate-800 dark:text-slate-100">91.2</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-300">年级平均分</span>
+<span class="font-semibold text-slate-800 dark:text-slate-100">85.3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

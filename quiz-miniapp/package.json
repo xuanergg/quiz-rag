@@ -1,0 +1,24 @@
+{
+  "name": "quiz-miniapp",
+  "version": "1.0.0",
+  "description": "智慧教学平台小程序",
+  "scripts": {
+    "dev:h5": "uni -p h5",
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:h5": "uni build -p h5",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-4080720251210001",
+    "vue": "^3.4.0",
+    "uview-plus": "^3.2.0",
+    "pinia": "^2.1.0",
+    "mockjs": "^1.1.0"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.0",
+    "@dcloudio/vite-plugin-uni": "3.0.0-4080720251210001",
+    "vite": "^4.5.0",
+    "sass": "^1.70.0"
+  }
+}

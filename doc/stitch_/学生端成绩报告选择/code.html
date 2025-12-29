@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端成绩报告选择（细化筛选）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans SC", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }.segmented-control input {
+        opacity: 0;
+        position: absolute;
+        width: 0;
+        height: 0;
+    }.filters-by-subject,
+    .filters-by-exam,
+    .filters-by-time {
+        display: none;
+    }
+    #report-type-subject:checked ~ main .filters-by-subject {
+        display: block;
+    }
+    #report-type-exam:checked ~ main .filters-by-exam {
+        display: block;
+    }
+    #report-type-time:checked ~ main .filters-by-time {
+        display: block;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col font-display group/design-root overflow-x-hidden text-slate-800 dark:text-slate-200">
+<div class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 p-4 pb-2 justify-between backdrop-blur-sm">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-slate-800 dark:text-slate-200">arrow_back_ios_new</span>
+</div>
+<h2 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-50">成绩报告</h2>
+<div class="size-10 shrink-0"></div>
+</div>
+<input checked="" class="hidden" id="report-type-subject" name="report-type" type="radio" value="按学科"/>
+<input class="hidden" id="report-type-exam" name="report-type" type="radio" value="按考试"/>
+<input class="hidden" id="report-type-time" name="report-type" type="radio" value="按时间段"/>
+<main class="flex-1 px-4 py-2">
+<div class="py-2">
+<h3 class="text-base font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-slate-50 pb-2">快捷筛选</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary dark:bg-primary/20 dark:text-primary-300">
+<span class="material-symbols-outlined text-xl">bolt</span>
+<span>最近一次考试</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm font-medium text-primary dark:bg-primary/20 dark:text-primary-300">
+<span class="material-symbols-outlined text-xl">calendar_month</span>
+<span>最近一周学习</span>
+</button>
+</div>
+</div>
+<p class="text-base font-normal leading-normal text-slate-600 dark:text-slate-400 pb-3 pt-5">或选择报告维度自定义筛选</p>
+<div class="flex py-3">
+<div class="flex h-11 flex-1 items-center justify-center rounded-xl bg-slate-200 dark:bg-slate-800 p-1 shadow-inner segmented-control">
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-slate-500 has-[:checked]:bg-background-light has-[:checked]:text-primary has-[:checked]:shadow-sm has-[:checked]:dark:bg-slate-700 has-[:checked]:dark:text-white transition-all duration-200" for="report-type-subject">
+<span class="truncate">按学科</span>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-slate-500 has-[:checked]:bg-background-light has-[:checked]:text-primary has-[:checked]:shadow-sm has-[:checked]:dark:bg-slate-700 has-[:checked]:dark:text-white transition-all duration-200" for="report-type-exam">
+<span class="truncate">按考试</span>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-slate-500 has-[:checked]:bg-background-light has-[:checked]:text-primary has-[:checked]:shadow-sm has-[:checked]:dark:bg-slate-700 has-[:checked]:dark:text-white transition-all duration-200" for="report-type-time">
+<span class="truncate">按时间段</span>
+</label>
+</div>
+</div>
+<div class="mt-4 space-y-4">
+<div class="filters-by-subject">
+<div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl bg-white dark:bg-slate-800/50 overflow-hidden shadow-sm">
+<a class="flex cursor-pointer items-center justify-between gap-x-3 p-4" href="#">
+<p class="text-base font-normal leading-normal text-slate-800 dark:text-slate-200">选择学科</p>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="text-sm">语文、英语</span>
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</div>
+</a>
+<a class="flex cursor-pointer items-center justify-between gap-x-3 p-4" href="#">
+<p class="text-base font-normal leading-normal text-slate-800 dark:text-slate-200">选择年级</p>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="text-sm">高一</span>
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</div>
+</a>
+<a class="flex cursor-pointer items-center justify-between gap-x-3 p-4" href="#">
+<p class="text-base font-normal leading-normal text-slate-800 dark:text-slate-200">选择学期</p>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="text-sm">上学期</span>
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</div>
+</a>
+</div>
+</div>
+<div class="filters-by-exam">
+<div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl bg-white dark:bg-slate-800/50 overflow-hidden shadow-sm">
+<a class="flex cursor-pointer items-center justify-between gap-x-3 p-4" href="#">
+<p class="text-base font-normal leading-normal text-slate-800 dark:text-slate-200">选择考试</p>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="text-sm">高一上学期期中考试</span>
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</div>
+</a>
+<a class="flex cursor-pointer items-center justify-between gap-x-3 p-4" href="#">
+<p class="text-base font-normal leading-normal text-slate-800 dark:text-slate-200">时间范围</p>
+<div class="flex items-center gap-2 text-slate-500">
+<span class="text-sm">最近三个月</span>
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
+</div>
+</a>
+</div>
+</div>
+<div class="filters-by-time">
+<div class="rounded-xl bg-white dark:bg-slate-800/50 overflow-hidden shadow-sm p-4 space-y-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="start-date">起始日期</label>
+<input class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-3 text-base dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 focus:border-primary focus:ring-primary" id="start-date" type="date" value="2023-09-01"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300" for="end-date">结束日期</label>
+<input class="mt-1 block w-full rounded-lg border-slate-300 bg-slate-50 p-3 text-base dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200 focus:border-primary focus:ring-primary" id="end-date" type="date" value="2024-01-15"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="sticky bottom-0 z-10 w-full bg-gradient-to-t from-background-light via-background-light/90 to-transparent p-4 pb-6 dark:from-background-dark dark:via-background-dark/90">
+<button class="flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-base font-bold text-white shadow-lg shadow-primary/30 transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-light dark:focus:ring-offset-background-dark">
+        生成报告
+      </button>
+</div>
+</div>
+
+</body></html>

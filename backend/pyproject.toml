@@ -1,0 +1,44 @@
+[project]
+name = "quiz-rag-backend"
+version = "1.0.0"
+description = "Quiz RAG System Backend - Intelligent Question Answering with RAG"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "fastapi>=0.115.0,<0.130.0",
+    "uvicorn[standard]>=0.32.0,<0.40.0",
+    "python-multipart>=0.0.12",
+    "langchain>=1.0.0,<2.0.0",
+    "langchain-community>=0.4.0,<1.0.0",
+    "langchain-openai>=1.0.0,<2.0.0",
+    "torch==2.2.2",
+    "torchvision==0.17.2",
+    "opencv-python>=4.9.0.80,<4.12",
+    "opencv-python-headless>=4.9.0.80,<4.12",
+    "transformers>=4.37.0",
+    "pymongo>=4.10.0",
+    "redis>=5.2.0",
+    "pymilvus>=2.4.0",
+    "minio>=7.2.0",
+    "openai>=1.54.0",
+    "tiktoken>=0.8.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "python-dotenv>=1.0.0",
+    "mistralai>=1.0.0",
+]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.uv]
+override-dependencies = ["onnxruntime==1.19.2"]

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端登录注册</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Lexend", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Lexend', 'Noto Sans', sans-serif;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden p-4 sm:p-6 lg:p-8">
+<div class="flex w-full max-w-md flex-col items-center">
+<div class="mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-white text-4xl">school</span>
+</div>
+<h1 class="text-[#0d141b] dark:text-white tracking-light text-[32px] font-bold leading-tight text-center">欢迎登录教师端</h1>
+<p class="text-[#4c739a] dark:text-slate-400 text-base font-normal leading-normal pt-2 text-center">使用您的手机号或工号登录</p>
+</div>
+<div class="w-full space-y-4">
+<div class="flex flex-col">
+<label class="text-[#0d141b] dark:text-slate-200 text-base font-medium leading-normal pb-2" for="id-input">手机号/工号</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d141b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#cfdbe7] dark:border-slate-700 bg-background-light dark:bg-background-dark h-14 placeholder:text-[#4c739a] dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal" id="id-input" placeholder="请输入手机号或工号" value=""/>
+</div>
+<div class="flex flex-col">
+<label class="text-[#0d141b] dark:text-slate-200 text-base font-medium leading-normal pb-2" for="password-input">密码</label>
+<div class="relative flex w-full flex-1 items-center">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d141b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#cfdbe7] dark:border-slate-700 bg-background-light dark:bg-background-dark h-14 placeholder:text-[#4c739a] dark:placeholder:text-slate-500 p-[15px] pr-12 text-base font-normal leading-normal" id="password-input" placeholder="请输入密码" type="password" value=""/>
+<div class="absolute right-0 text-[#4c739a] dark:text-slate-400 flex items-center justify-center pr-4 h-full cursor-pointer">
+<span class="material-symbols-outlined" data-icon="Eye">visibility</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<p class="text-[#4c739a] dark:text-slate-400 text-sm font-normal leading-normal underline cursor-pointer hover:text-primary dark:hover:text-primary/80">忘记密码?</p>
+<p class="text-primary text-sm font-medium leading-normal underline cursor-pointer hover:text-primary/80">新教师注册</p>
+</div>
+</div>
+<button class="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-4 text-base font-medium leading-normal text-white mt-8 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:bg-primary/50" disabled="">
+                登录
+            </button>
+<div class="mt-12 text-center text-xs text-[#4c739a] dark:text-slate-500 max-w-xs">
+<p>登录即代表您已同意 <a class="font-medium text-primary underline hover:text-primary/80" href="#">《用户协议》</a> 和 <a class="font-medium text-primary underline hover:text-primary/80" href="#">《隐私政策》</a></p>
+</div>
+</div>
+</div>
+</body></html>

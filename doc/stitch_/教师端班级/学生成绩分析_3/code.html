@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端班级/学生成绩分析</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-10 flex flex-col bg-background-light dark:bg-background-dark shadow-sm">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">arrow_back</span>
+</div>
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">成绩分析</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-transparent text-gray-900 dark:text-gray-100 gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="flex px-4 py-3">
+<div class="flex h-10 flex-1 items-center justify-center rounded-lg bg-gray-200/60 dark:bg-gray-800/60 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-gray-900 has-[:checked]:shadow-sm has-[:checked]:text-primary text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal transition-all">
+<span class="truncate">班级分析</span>
+<input class="invisible w-0" name="analysis_type" type="radio" value="班级分析"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-white has-[:checked]:dark:bg-gray-900 has-[:checked]:shadow-sm has-[:checked]:text-primary text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal transition-all">
+<span class="truncate">学生分析</span>
+<input checked="" class="invisible w-0" name="analysis_type" type="radio" value="学生分析"/>
+</label>
+</div>
+</div>
+<div class="flex max-w-[480px] flex-wrap items-end gap-4 px-4 pb-4">
+<div class="flex flex-col min-w-40 flex-1 relative">
+<label class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2" for="class-select">选择班级</label>
+<div class="relative">
+<select class="form-select appearance-none w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary h-12 placeholder:text-gray-500 p-3 text-base font-normal leading-normal" id="class-select">
+<option>高一（3）班</option>
+<option>高一（4）班</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col min-w-40 flex-1 relative">
+<label class="text-gray-900 dark:text-gray-100 text-sm font-medium leading-normal pb-2" for="student-select">选择学生</label>
+<div class="relative">
+<select class="form-select appearance-none w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-gray-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary h-12 placeholder:text-gray-500 p-3 text-base font-normal leading-normal" id="student-select">
+<option>李华</option>
+<option>张伟</option>
+<option>王芳</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 p-4">
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4">
+<div class="flex items-center gap-4 mb-4">
+<div class="flex-shrink-0"><img alt="Student Avatar" class="h-16 w-16 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfNRnWE5EVzwKwae_0AB17Dj75Sbiucl8qnyYW3wScwPHLuDLZy4jcHZrGlA1qgVH8bmUZLu1Posl-SywOynTJY9xv6Wkl-Uq8QJtmhDy9QVzPR4HDEMnRC-pChPr8doK3esPbwSb2U0SITd0aGOmBiBJyEKc8nQd_Kor8oHY7CcFTAgX029oKT7XP9d2AEX_NEVrFWpZgFJdtrfcyf0ORCkTclhskveOgL6tLilr4tTbq8WpKX6KO0MpxisLJ_kXtQwIVM5_f30U"/></div>
+<div class="flex-1">
+<h2 class="text-gray-900 dark:text-gray-100 text-xl font-bold leading-tight tracking-[-0.015em]">李华的个人学习档案</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mt-1">高一 (3) 班 | 学号: 2023010301</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">本次得分</p>
+<p class="text-gray-900 dark:text-gray-100 tracking-light text-xl font-bold leading-tight">652</p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">班级排名</p>
+<p class="text-gray-900 dark:text-gray-100 tracking-light text-xl font-bold leading-tight">8 <span class="text-base font-medium text-gray-500">/ 50</span></p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">平均分</p>
+<p class="text-gray-900 dark:text-gray-100 tracking-light text-xl font-bold leading-tight">630.5</p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<p class="text-gray-600 dark:text-gray-400 text-sm font-medium leading-normal">近期趋势</p>
+<div class="flex items-center gap-1">
+<p class="text-red-600 dark:text-red-500 tracking-light text-xl font-bold leading-tight">-1.5%</p>
+<span class="material-symbols-outlined text-red-600 dark:text-red-500 text-lg">trending_down</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]">学习行为分析</h2>
+<a class="text-primary text-sm font-medium" href="#">查看详情</a>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center text-center gap-2 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<div class="flex items-center justify-center size-12 rounded-full bg-blue-100 dark:bg-blue-900/50 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-gray-100 text-lg font-bold">12.5 <span class="text-sm font-normal">小时</span></p>
+<p class="text-gray-500 dark:text-gray-400 text-xs">近7日学习</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-2 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<div class="flex items-center justify-center size-12 rounded-full bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-gray-100 text-lg font-bold">320 <span class="text-sm font-normal">题</span></p>
+<p class="text-gray-500 dark:text-gray-400 text-xs">近7日做题</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-2 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<div class="flex items-center justify-center size-12 rounded-full bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-gray-100 text-lg font-bold">85%</p>
+<p class="text-gray-500 dark:text-gray-400 text-xs">活跃度</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-2 rounded-lg p-3 bg-gray-100/50 dark:bg-gray-800/50">
+<div class="flex items-center justify-center size-12 rounded-full bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<p class="text-gray-900 dark:text-gray-100 text-lg font-bold">12 <span class="text-sm font-normal">次</span></p>
+<p class="text-gray-500 dark:text-gray-400 text-xs">错题回顾</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4">
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4">知识点掌握度</h2>
+<div class="relative mx-auto" style="width: 280px; height: 280px;"><svg class="absolute inset-0" viewBox="0 0 280 280">
+<defs>
+<pattern height="20" id="grid" patternUnits="userSpaceOnUse" width="20">
+<path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(229, 231, 235, 0.5)" stroke-width="1"></path>
+</pattern>
+</defs>
+<polygon fill="rgba(19, 127, 236, 0.15)" points="140,28 248.5,85 210.5,210 69.5,210 31.5,85" stroke="#137fec" stroke-width="2"></polygon>
+<polygon fill="none" points="140,28 248.5,85 210.5,210 69.5,210 31.5,85" stroke="rgba(19, 127, 236, 0.5)" stroke-width="1"></polygon>
+<polygon fill="none" points="140,56 219.5,99.5 196,182 84,182 60.5,99.5" stroke="rgba(19, 127, 236, 0.5)" stroke-width="1"></polygon>
+<polygon fill="none" points="140,84 190.5,114 181.5,154 98.5,154 89.5,114" stroke="rgba(19, 127, 236, 0.5)" stroke-width="1"></polygon>
+<polygon fill="none" points="140,112 161.5,128.5 167,126 113,126 118.5,128.5" stroke="rgba(19, 127, 236, 0.5)" stroke-width="1"></polygon>
+<polygon points="140,28 140,140 31.5,85 140,140 69.5,210 140,140 210.5,210 140,140 248.5,85 140,140" stroke="rgba(19, 127, 236, 0.5)" stroke-width="1"></polygon>
+<polygon fill="rgba(19, 127, 236, 0.25)" points="140,28 229,106.75 167,210 69.5,154 89.5,85"></polygon>
+</svg>
+<div class="absolute text-center" style="top: 0px; left: 110px; width: 60px;">
+<p class="text-sm font-medium text-gray-800 dark:text-gray-200">数学</p>
+</div>
+<div class="absolute text-right" style="top: 75px; right: 0px; width: 60px;">
+<p class="text-sm font-medium text-gray-800 dark:text-gray-200">英语</p>
+</div>
+<div class="absolute text-right" style="bottom: 50px; right: 20px; width: 60px;">
+<p class="text-sm font-medium text-gray-800 dark:text-gray-200">物理</p>
+</div>
+<div class="absolute text-left" style="bottom: 50px; left: 20px; width: 60px;">
+<p class="text-sm font-medium text-gray-800 dark:text-gray-200">化学</p>
+</div>
+<div class="absolute text-left" style="top: 75px; left: 0px; width: 60px;">
+<p class="text-sm font-medium text-gray-800 dark:text-gray-200">语文</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]">AI 个性化弱点诊断</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">基于近期考试和练习生成</p>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl">smart_toy</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="rounded-lg bg-gray-50 dark:bg-gray-800/50 p-3">
+<p class="font-medium text-gray-800 dark:text-gray-200 mb-1">主要薄弱点：<span class="font-bold text-red-600 dark:text-red-400">函数性质的综合应用</span></p>
+<p class="text-sm text-gray-600 dark:text-gray-300">对函数的单调性、奇偶性、周期性结合的题目处理能力不足，尤其在抽象函数问题上失分较多。</p>
+</div>
+<div class="rounded-lg bg-gray-50 dark:bg-gray-800/50 p-3">
+<p class="font-medium text-gray-800 dark:text-gray-200 mb-1">次要薄弱点：<span class="font-bold text-orange-600 dark:text-orange-400">非谓语动词作状语</span></p>
+<p class="text-sm text-gray-600 dark:text-gray-300">在复杂句式中，对非谓语动词的逻辑主语判断不清，导致时态和语态使用错误。</p>
+</div>
+</div>
+<button class="w-full mt-4 text-center rounded-lg border border-primary text-primary py-3 font-medium text-base flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">route</span>
+<span>生成专属练习路径</span>
+</button>
+</div>
+<div class="flex flex-col rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-4">
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4">学习动力与情绪分析</h2>
+<div class="flex items-center gap-4 rounded-lg bg-gray-50 dark:bg-gray-800/50 p-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-400">
+<span class="material-symbols-outlined">sentiment_neutral</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-gray-800 dark:text-gray-200">状态：<span class="font-bold">情绪稳定，偶有波动</span></p>
+<p class="text-sm text-gray-500 dark:text-gray-400">近期答题速度略有下降，可能存在学习瓶颈期，建议多加关注和鼓励。</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-primary/20 dark:border-primary/40 bg-primary/5 dark:bg-primary/10 p-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-gray-900 dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em]">个性化资源推送</h2>
+<span class="text-sm font-medium text-primary dark:text-primary/90">针对: 李华</span>
+</div>
+<p class="text-gray-600 dark:text-gray-300 text-sm mb-4">根据学生分析结果，精准推送个性化学习资源，助其攻克难点。</p>
+<button class="w-full text-center rounded-lg bg-primary text-white py-3 font-medium text-base flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+<span>开始推送</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

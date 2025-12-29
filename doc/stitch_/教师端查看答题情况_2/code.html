@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html class="light" lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端答题详情</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A90E2",
+              "background-light": "#f2f2f7",
+              "background-dark": "#101922",
+              "text-primary-light": "#1C1C1E",
+              "text-primary-dark": "#E5E5E7",
+              "text-secondary-light": "#8A8A8E",
+              "text-secondary-dark": "#8D8D92",
+              "status-green": "#34C759",
+              "status-orange": "#FF9500",
+              "status-red": "#FF3B30",
+              "status-gray": "#8A8A8E",
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-3 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-start">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-text-primary-light dark:text-text-primary-dark gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+</button>
+</div>
+<h1 class="text-text-primary-light dark:text-primary-dark text-lg font-bold leading-tight flex-1 text-center">第一单元语文摸底考试</h1>
+<div class="flex w-10 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-primary gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">more_horiz</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col gap-4 px-4 pb-8">
+<section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-white dark:bg-gray-800">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium leading-normal">平均分</p>
+<p class="text-text-primary-light dark:text-primary-dark tracking-light text-xl font-bold leading-tight">85.6</p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-white dark:bg-gray-800">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium leading-normal">最高分</p>
+<p class="text-text-primary-light dark:text-primary-dark tracking-light text-xl font-bold leading-tight">98</p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-white dark:bg-gray-800">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium leading-normal">最低分</p>
+<p class="text-text-primary-light dark:text-primary-dark tracking-light text-xl font-bold leading-tight">62</p>
+</div>
+<div class="flex flex-col gap-1 rounded-lg p-3 bg-white dark:bg-gray-800">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium leading-normal">未批改</p>
+<p class="text-status-orange tracking-light text-xl font-bold leading-tight">5</p>
+</div>
+</section>
+<section class="flex flex-col gap-4 sticky top-[68px] bg-background-light dark:bg-background-dark py-3 z-10 -mx-4 px-4">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-text-secondary-light dark:text-text-secondary-dark flex border-none bg-white dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-primary-light dark:text-primary-dark focus:outline-0 focus:ring-0 border-none bg-white dark:bg-gray-800 focus:border-none h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="搜索学生姓名" value=""/>
+</div>
+</label>
+<div class="flex gap-3 overflow-x-auto pb-1">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-4 pr-3 text-white">
+<p class="text-sm font-medium leading-normal">全部 (50)</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 pl-4 pr-3">
+<p class="text-text-primary-light dark:text-primary-dark text-sm font-medium leading-normal">已提交 (48)</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 pl-4 pr-3">
+<p class="text-text-primary-light dark:text-primary-dark text-sm font-medium leading-normal">未提交 (2)</p>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 pl-4 pr-3">
+<p class="text-text-primary-light dark:text-primary-dark text-sm font-medium leading-normal">未批改 (5)</p>
+</button>
+</div>
+</section>
+<section class="flex flex-col gap-3 -mt-4">
+<div class="flex items-center rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex flex-1 flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center gap-3">
+<p class="text-text-primary-light dark:text-primary-dark text-base font-bold leading-tight">王晓明</p>
+<div class="flex items-center gap-1.5 rounded-full bg-status-green/10 px-2 py-0.5">
+<span class="text-xs font-medium text-status-green">已提交</span>
+</div>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">提交时间: 2023.10.24 15:01</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<p class="text-lg font-bold text-text-primary-light dark:text-primary-dark">98<span class="text-xs font-normal">分</span></p>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex flex-1 flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center gap-3">
+<p class="text-text-primary-light dark:text-primary-dark text-base font-bold leading-tight">李静</p>
+<div class="flex items-center gap-1.5 rounded-full bg-status-green/10 px-2 py-0.5">
+<span class="text-xs font-medium text-status-green">已提交</span>
+</div>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">提交时间: 2023.10.24 15:15</p>
+</div>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 text-sm font-medium text-white">去批改</button>
+</div>
+<div class="flex items-center rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex flex-1 flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center gap-3">
+<p class="text-text-primary-light dark:text-primary-dark text-base font-bold leading-tight">张伟</p>
+<div class="flex items-center gap-1.5 rounded-full bg-status-green/10 px-2 py-0.5">
+<span class="text-xs font-medium text-status-green">已提交</span>
+</div>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">提交时间: 2023.10.24 14:58</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<p class="text-lg font-bold text-status-red">72<span class="text-xs font-normal">分</span></p>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex flex-1 flex-col gap-1.5">
+<div class="flex items-center gap-3">
+<p class="text-text-primary-light dark:text-primary-dark text-base font-bold leading-tight">陈昊</p>
+<div class="flex items-center gap-1.5 rounded-full bg-status-gray/10 px-2 py-0.5">
+<span class="text-xs font-medium text-status-gray">未提交</span>
+</div>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">-</p>
+</div>
+<div class="flex items-center">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">--</p>
+</div>
+</div>
+<div class="flex items-center rounded-xl bg-white dark:bg-gray-800 p-4 shadow-sm">
+<div class="flex flex-1 flex-col gap-1.5 cursor-pointer">
+<div class="flex items-center gap-3">
+<p class="text-text-primary-light dark:text-primary-dark text-base font-bold leading-tight">刘洋</p>
+<div class="flex items-center gap-1.5 rounded-full bg-status-green/10 px-2 py-0.5">
+<span class="text-xs font-medium text-status-green">已提交</span>
+</div>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">提交时间: 2023.10.24 15:20</p>
+</div>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 text-sm font-medium text-white">去批改</button>
+</div>
+</section>
+</main>
+</div>
+</body></html>

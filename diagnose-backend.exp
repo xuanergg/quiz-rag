@@ -1,0 +1,36 @@
+#!/usr/bin/expect -f
+set timeout 60
+set password "Xuan123."
+
+spawn ssh root@115.190.233.159
+expect {
+    "password:" {
+        send "$password\r"
+    }
+    "yes/no" {
+        send "yes\r"
+        exp_continue
+    }
+}
+
+expect "# " {
+    send "echo '=== Checking all containers ===' && docker ps -a | grep backend\r"
+}
+
+expect "# " {
+    send "echo '\n=== Checking backend image ===' && docker images | grep quiz-rag-backend\r"
+}
+
+expect "# " {
+    send "echo '\n=== Checking if backend container exists ===' && docker logs backend 2>&1 | tail -50\r"
+}
+
+expect "# " {
+    send "echo '\n=== Checking build directory ===' && ls -la /root/backend/ 2>&1 | head -20\r"
+}
+
+expect "# " {
+    send "exit\r"
+}
+
+expect eof

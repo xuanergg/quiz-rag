@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端错题详情（资源推送）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-20 flex items-center bg-background-light dark:bg-background-dark/80 backdrop-blur-sm p-4 justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">arrow_back_ios_new</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-50 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">错题详情</h2>
+<div class="flex w-10 items-center justify-center">
+<span class="material-symbols-outlined text-slate-800 dark:text-slate-200">more_horiz</span>
+</div>
+</div>
+<div class="flex-1 pb-60">
+<div class="p-4">
+<div class="flex flex-col gap-4 rounded-xl bg-white dark:bg-slate-900 p-4">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-600 dark:text-slate-400">题目</p>
+<div class="flex items-center gap-2">
+<span class="inline-block px-2 py-0.5 text-xs font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">数学</span>
+<span class="inline-block px-2 py-0.5 text-xs font-medium text-red-800 bg-red-100 rounded-full dark:bg-red-900 dark:text-red-300">困难</span>
+</div>
+</div>
+<p class="text-slate-800 dark:text-slate-200 text-base font-medium leading-relaxed">
+                    已知函数 f(x) = ax³ + cx + d (a ≠ 0) 是R上的奇函数，当 x = 1 时，f(x) 取得极值 -2，求 f(x) 的解析式。
+                </p>
+<div class="rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">学生作答 (李华)</p>
+<p class="text-red-600 dark:text-red-400">f(x) = 2x³ - 4x</p>
+</div>
+<div class="rounded-lg bg-green-50 dark:bg-green-900/50 p-3">
+<p class="text-sm font-medium text-green-700 dark:text-green-300 mb-1">正确答案</p>
+<p class="text-green-800 dark:text-green-200">f(x) = x³ - 3x</p>
+</div>
+</div>
+</div>
+<div class="px-4">
+<div class="flex flex-col gap-3 rounded-xl bg-white dark:bg-slate-900 p-4">
+<div class="flex items-center justify-between">
+<h3 class="text-slate-800 dark:text-slate-200 text-base font-semibold leading-normal">资源推送</h3>
+<button class="flex items-center gap-1.5 rounded-full bg-primary/10 dark:bg-primary/20 px-3 py-1.5 text-primary dark:text-blue-300">
+<span class="material-symbols-outlined !text-base">add_circle</span>
+<span class="text-sm font-medium">推送资源</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-3 text-center">
+<div class="flex flex-col items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-500 dark:text-blue-300">
+<span class="material-symbols-outlined">description</span>
+</div>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">知识介绍</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-500 dark:text-emerald-300">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">相关试题</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-500 dark:text-amber-300">
+<span class="material-symbols-outlined">school</span>
+</div>
+<p class="text-xs font-medium text-slate-700 dark:text-slate-300">相关课程</p>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 pt-4">
+<h3 class="text-slate-800 dark:text-slate-200 text-base font-semibold leading-normal mb-3">批注历史</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-3">
+<img alt="Teacher Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5opcPidco1W6CMP4ijAjC9ifVS0MLqZ36bzFYHlqofgF3TziXeIE-gz6BF5OAarVtIvFyG51qvynSPNSyDUX1lt2xrrpo1OveT3tE0etpoxN_8J2BZFs1DOboDsHm6d9dr34ru2W5KKVatSk0CeYXfi3gT1x4UkhUvAcPWo1wU_BWY4p0BOycTqCH4la7t5_b4dVgr88yjX_G0K2fG2YmWF4Xyr3yz4VuO9MKEntTn_Rc26YEA42mECQyWkLSXLOHuCKv9huj6HY"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">张老师</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">2023-10-27 14:30</p>
+</div>
+<div class="mt-1.5 rounded-lg rounded-tl-none bg-white dark:bg-slate-800 p-3 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+<p>解题思路是正确的，但是计算<b>极值点</b>的时候出错了，导致系数算错了。注意奇函数的性质应用，d=0。请<span style="color: red;"><u>重新检查</u></span>求导后的方程。</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<img alt="Teacher Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDslkszZQ4b7yt3MPM1EhxJ8FZpZLDpsOCeSf8NdL1rlg_G670C7wxbUncKjFfWRPspCDUunPrKhrx8TuGuTYrF7k4ks0h0ehfmzsXLICaI4c-V8loJ-8HiF2dg3vTO2XHfDP1ojb-HhlPbDuOj1b_7DYuKX8hEUpmB3Rk8qTvYa-5CgSWYAzd4DACB4np_LrFr1mDfuDz9qh21Es-rGL445bOKdl-Id76sFoH--Jpv6Q8ML7bNInApV7-wxapW2nu1F5pxUnY_H6M"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">张老师</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">2023-10-28 09:15</p>
+</div>
+<div class="mt-1.5 flex items-center gap-2 rounded-lg rounded-tl-none bg-primary p-2.5 text-white w-48">
+<span class="material-symbols-outlined !text-xl">graphic_eq</span>
+<div class="h-1 w-full bg-primary/50 rounded-full"><div class="h-1 w-1/4 bg-white rounded-full"></div></div>
+<span class="text-sm font-mono">0:12</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<img alt="Teacher Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM3yJc-Knl0cZ0_8erwlc_SbdTHqdV6xCwDlde1e5SJRPiScf7e6woF7z3lVpFyXUFFIVzj_ItrKE6yDKVuV9z2ENOXqpHtQ1E0nOHEWyI75MmXLvK28HcNFsYP1zXxXB_T9ILi_3tpR3FRbhhgepi0evPNkiZL3D-8qXvZvWMMIiOkBu5st9a4CPYeIqlpNLmpAk85IZTlQuo3wSoiwWKrIcqdHcqJIRIo24LMOrzE9T4EO-q-v6v6hL2XpefRHaEI87mX-NGjz0"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-slate-800 dark:text-slate-200 text-sm font-medium">张老师</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">2023-10-29 11:05</p>
+</div>
+<div class="mt-1.5 rounded-lg rounded-tl-none bg-white dark:bg-slate-800 p-3 text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
+<p><i>这次好多了，f'(x) = 3ax² + c，代入 f'(1)=0 和 f(1)=-2，就可以解出 a 和 c。继续加油！</i></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 z-10 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 p-2.5 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] dark:shadow-[0_-2px_10px_rgba(0,0,0,0.2)]">
+<div class="flex flex-col gap-2">
+<div class="flex gap-2 overflow-x-auto pb-1 -mx-2.5 px-2.5">
+<button class="flex h-7 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-normal">思路正确，计算失误</p>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-normal">概念理解不清晰</p>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-normal">解题步骤不完整</p>
+</button>
+<button class="flex h-7 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 px-3">
+<p class="text-slate-700 dark:text-slate-300 text-xs font-medium leading-normal">审题不仔细</p>
+</button>
+</div>
+<div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+<textarea class="form-textarea w-full resize-none border-0 bg-transparent p-3 focus:ring-0 text-slate-900 dark:text-slate-50 placeholder:text-slate-400 dark:placeholder:text-slate-500" placeholder="输入批注内容..." rows="2"></textarea>
+<div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-700 p-2">
+<div class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+<button class="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700"><span class="material-symbols-outlined !text-xl">format_bold</span></button>
+<button class="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700"><span class="material-symbols-outlined !text-xl">format_italic</span></button>
+<button class="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700"><span class="material-symbols-outlined !text-xl">format_underlined</span></button>
+<button class="p-1.5 rounded-md text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700"><span class="material-symbols-outlined !text-xl">format_color_text</span></button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 text-slate-600 dark:text-slate-400"><span class="material-symbols-outlined !text-2xl">mic</span></button>
+<button class="h-9 rounded-lg bg-primary px-5 text-sm font-bold text-white">发送</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

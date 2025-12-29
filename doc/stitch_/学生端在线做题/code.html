@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>学生端在线做题</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "Noto Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200/80 bg-background-light/80 px-4 py-3 backdrop-blur-sm dark:border-slate-800/80 dark:bg-background-dark/80">
+<button class="flex size-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">15/50</h2>
+<p class="shrink-0 text-base font-medium leading-normal text-primary">35:10</p>
+</div>
+<div class="flex items-center gap-1">
+<button class="flex size-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-2xl">draw</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined filled text-yellow-500 text-2xl">bookmark</span>
+</button>
+</div>
+</div>
+<main class="flex-1 px-4 py-4">
+<div class="flex flex-col gap-5">
+<div>
+<div class="flex gap-3">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 px-4">
+<p class="text-sm font-medium leading-normal text-primary">多选题</p>
+</div>
+</div>
+<p class="pt-4 text-lg font-medium leading-relaxed text-slate-800 dark:text-slate-200">关于移动端教学系统的优势，以下哪些描述是正确的？</p>
+</div>
+<div class="flex flex-col gap-3" style="--checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(255,255,255)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');">
+<label class="flex cursor-pointer gap-x-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:border-slate-800 dark:bg-slate-900 dark:has-[:checked]:border-primary dark:has-[:checked]:bg-primary/20">
+<input class="h-6 w-6 shrink-0 rounded-md border-2 border-slate-300 bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:border-slate-300 dark:border-slate-700 dark:checked:border-primary" type="checkbox"/>
+<p class="text-base font-normal leading-normal text-slate-700 dark:text-slate-300">提供了随时随地学习的便利性</p>
+</label>
+<label class="flex cursor-pointer gap-x-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:border-slate-800 dark:bg-slate-900 dark:has-[:checked]:border-primary dark:has-[:checked]:bg-primary/20">
+<input checked="" class="h-6 w-6 shrink-0 rounded-md border-2 border-slate-300 bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:border-slate-300 dark:border-slate-700 dark:checked:border-primary" type="checkbox"/>
+<p class="text-base font-normal leading-normal text-slate-700 dark:text-slate-300">能够实现个性化学习路径推荐</p>
+</label>
+<label class="flex cursor-pointer gap-x-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:border-slate-800 dark:bg-slate-900 dark:has-[:checked]:border-primary dark:has-[:checked]:bg-primary/20">
+<input class="h-6 w-6 shrink-0 rounded-md border-2 border-slate-300 bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:border-slate-300 dark:border-slate-700 dark:checked:border-primary" type="checkbox"/>
+<p class="text-base font-normal leading-normal text-slate-700 dark:text-slate-300">有利于师生之间的即时互动与反馈</p>
+</label>
+<label class="flex cursor-pointer gap-x-4 rounded-xl border border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10 dark:border-slate-800 dark:bg-slate-900 dark:has-[:checked]:border-primary dark:has-[:checked]:bg-primary/20">
+<input checked="" class="h-6 w-6 shrink-0 rounded-md border-2 border-slate-300 bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:border-slate-300 dark:border-slate-700 dark:checked:border-primary" type="checkbox"/>
+<p class="text-base font-normal leading-normal text-slate-700 dark:text-slate-300">降低了对传统教室和纸质教材的依赖</p>
+</label>
+</div>
+<div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center gap-3">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+<span class="material-symbols-outlined filled text-yellow-500">star</span>
+</div>
+<p class="flex-1 truncate text-base font-normal leading-normal text-slate-800 dark:text-slate-200">收藏本题</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[27px] w-[27px] rounded-full bg-white transition-transform peer-checked:translate-x-0" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 3px 8px, rgba(0, 0, 0, 0.04) 0px 3px 1px;"></div>
+<div class="absolute inset-0 rounded-full bg-slate-200 transition-colors peer-checked:bg-primary dark:bg-slate-700"></div>
+<div class="absolute left-0.5 top-0.5 h-[27px] w-[27px] rounded-full bg-white transition-transform peer-checked:translate-x-[20px]" style="box-shadow: rgba(0, 0, 0, 0.1) 0px 3px 8px, rgba(0, 0, 0, 0.04) 0px 3px 1px;"></div>
+</label>
+</div>
+</div>
+</div>
+</main>
+<footer class="sticky bottom-0 z-10 grid grid-cols-3 items-center gap-4 border-t border-slate-200/80 bg-background-light/80 p-4 backdrop-blur-sm dark:border-slate-800/80 dark:bg-background-dark/80">
+<button class="flex h-12 items-center justify-center gap-2 rounded-xl bg-slate-200 px-3 text-base font-semibold text-slate-700 transition-colors hover:bg-slate-300 disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>上一题</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined text-3xl">grid_view</span>
+<span class="text-xs font-medium">答题卡</span>
+</button>
+<button class="flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-base font-semibold text-white transition-colors hover:bg-primary/90">
+<span>下一题</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+</div>
+
+</body></html>

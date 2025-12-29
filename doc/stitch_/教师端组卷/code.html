@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>教师端组卷（含智能组卷）</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Lexend", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d141b] dark:text-slate-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col" style="--checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(255,255,255)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');">
+<header class="sticky top-0 z-20 flex flex-col bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex items-center p-4 pb-2">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-[#0d141b] dark:text-slate-200">arrow_back_ios_new</span>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-[#0d141b] dark:text-slate-200">组卷</h1>
+<div class="flex w-10 items-center justify-end">
+<button class="text-base font-medium text-primary">预览</button>
+</div>
+</div>
+<div class="flex gap-2 p-4 pt-2 overflow-x-auto whitespace-nowrap">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-primary/10 px-4 dark:bg-primary/20">
+<p class="text-sm font-medium text-primary">学科</p>
+<span class="material-symbols-outlined text-lg text-primary">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 px-4 dark:bg-slate-700">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-300">知识点</p>
+<span class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 px-4 dark:bg-slate-700">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-300">难度</p>
+<span class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 px-4 dark:bg-slate-700">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-300">题型</p>
+<span class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-1.5 rounded-full bg-slate-200 px-4 dark:bg-slate-700">
+<p class="text-sm font-medium text-slate-800 dark:text-slate-300">来源</p>
+<span class="material-symbols-outlined text-lg text-slate-600 dark:text-slate-400">expand_more</span>
+</button>
+</div>
+</header>
+<main class="flex-1 space-y-3 p-4 pt-2 pb-32">
+<div class="flex items-center justify-between rounded-lg bg-primary/10 p-4 dark:bg-primary/20">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30">
+<span class="material-symbols-outlined text-2xl text-primary">auto_awesome</span>
+</div>
+<div>
+<h2 class="text-base font-bold text-primary">智能组卷</h2>
+<p class="text-sm text-primary/80 dark:text-primary/90">设置参数，快速生成试卷</p>
+</div>
+</div>
+<button class="flex size-9 items-center justify-center rounded-full bg-primary/20 dark:bg-primary/30">
+<span class="material-symbols-outlined text-2xl text-primary">arrow_forward_ios</span>
+</button>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white p-4 dark:bg-slate-800">
+<div class="flex size-7 items-center justify-center">
+<input class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="line-clamp-2 text-base font-medium text-[#0d141b] dark:text-slate-200">单选题：关于光合作用的描述，以下哪个选项是正确的？</p>
+<p class="line-clamp-1 text-sm font-normal text-slate-500 dark:text-slate-400">知识点：细胞呼吸与光合作用 &gt; 光合作用过程</p>
+</div>
+<div class="shrink-0">
+<button class="text-sm font-medium text-primary">添加</button>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white p-4 dark:bg-slate-800">
+<div class="flex size-7 items-center justify-center">
+<input checked="" class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="line-clamp-2 text-base font-medium text-[#0d141b] dark:text-slate-200">多选题：请选择所有描述牛顿第一定律正确的选项。</p>
+<p class="line-clamp-1 text-sm font-normal text-slate-500 dark:text-slate-400">知识点：力学 &gt; 牛顿运动定律</p>
+</div>
+<div class="shrink-0">
+<button class="text-sm font-medium text-primary">添加</button>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white p-4 dark:bg-slate-800">
+<div class="flex size-7 items-center justify-center">
+<input class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="line-clamp-2 text-base font-medium text-[#0d141b] dark:text-slate-200">判断题：地球是太阳系中唯一的行星。</p>
+<p class="line-clamp-1 text-sm font-normal text-slate-500 dark:text-slate-400">知识点：宇宙 &gt; 太阳系</p>
+</div>
+<div class="shrink-0">
+<button class="text-sm font-medium text-primary">添加</button>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white p-4 dark:bg-slate-800">
+<div class="flex size-7 items-center justify-center">
+<input checked="" class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="line-clamp-2 text-base font-medium text-[#0d141b] dark:text-slate-200">填空题：中国的首都是____。</p>
+<p class="line-clamp-1 text-sm font-normal text-slate-500 dark:text-slate-400">知识点：地理 &gt; 国家与城市</p>
+</div>
+<div class="shrink-0">
+<button class="text-sm font-medium text-primary">添加</button>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-lg bg-white p-4 dark:bg-slate-800">
+<div class="flex size-7 items-center justify-center">
+<input class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="line-clamp-2 text-base font-medium text-[#0d141b] dark:text-slate-200">简答题：请简述文艺复兴对欧洲社会产生的影响。</p>
+<p class="line-clamp-1 text-sm font-normal text-slate-500 dark:text-slate-400">知识点：世界历史 &gt; 文艺复兴</p>
+</div>
+<div class="shrink-0">
+<button class="text-sm font-medium text-primary">添加</button>
+</div>
+</div>
+</main>
+<footer class="fixed bottom-0 left-0 right-0 z-20 border-t border-slate-200 bg-background-light/90 p-4 backdrop-blur-sm dark:border-slate-700/80 dark:bg-background-dark/90">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center">
+<input class="h-5 w-5 rounded-md border-2 border-[#cfdbe7] bg-transparent text-primary checked:border-primary checked:bg-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:checked:border-primary" id="select-all" type="checkbox"/>
+<label class="ml-2 text-sm font-medium text-[#0d141b] dark:text-slate-300" for="select-all">全选</label>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400">已选 <span class="font-semibold text-primary">2</span> 题</p>
+</div>
+<button class="flex h-12 min-w-[140px] items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-bold text-white shadow-lg shadow-primary/30">
+<span>查看试卷</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</body></html>
